@@ -202,8 +202,12 @@ export default function RadialOrbitalTimeline({
                   e.stopPropagation();
                   toggleItem(item.id);
                 }}
-                onMouseEnter={() => handleNodeEnter(item.id)}
-                onMouseLeave={handleNodeLeave}
+                onPointerEnter={(e) => {
+                  if (e.pointerType === "mouse") handleNodeEnter(item.id);
+                }}
+                onPointerLeave={(e) => {
+                  if (e.pointerType === "mouse") handleNodeLeave();
+                }}
               >
                 {/* Outer Energy Layer Halo */}
                 <div

@@ -53,10 +53,10 @@ export default function WhatWeDo({
                     alt={card.title}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover opacity-0 transition-opacity duration-700 group-hover:opacity-100"
+                    className="object-cover opacity-0 transition-opacity duration-700 group-hover:opacity-100 pointer-coarse:opacity-100"
                   />
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100 pointer-coarse:opacity-100" />
 
                 {/* Arrow chip */}
                 <span className="absolute right-5 top-5 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm transition-all duration-300 group-hover:bg-white group-hover:text-[#6B21E8]">
@@ -68,7 +68,7 @@ export default function WhatWeDo({
                   <h3 className="text-xl font-semibold text-white">
                     {card.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#E9D5FF] transition-colors duration-500 group-hover:text-white/85">
+                  <p className="mt-2 text-sm leading-relaxed text-[#E9D5FF] transition-colors duration-500 group-hover:text-white/85 pointer-coarse:text-white/85">
                     {card.desc}
                   </p>
                 </div>

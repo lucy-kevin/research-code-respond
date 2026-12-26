@@ -73,11 +73,11 @@ export default function Fellows({
                   />
                 )}
                 {/* Story layer — their "why I joined", revealed on hover */}
-                <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/85 via-black/35 to-transparent p-6 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
-                  <p className="min-w-56 text-xs italic leading-relaxed text-white/90 opacity-0 transition-opacity delay-200 duration-300 line-clamp-5 group-hover:opacity-100">
+                <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/85 via-black/35 to-transparent p-6 opacity-0 transition-opacity duration-500 group-hover:opacity-100 pointer-coarse:opacity-100">
+                  <p className="min-w-56 text-xs italic leading-relaxed text-white/90 opacity-0 transition-opacity delay-200 duration-300 line-clamp-5 group-hover:opacity-100 pointer-coarse:opacity-100">
                     &ldquo;{excerpt(fellow.why, 150)}&rdquo;
                   </p>
-                  <p className="mt-3 min-w-56 opacity-0 transition-opacity delay-150 duration-300 group-hover:opacity-100">
+                  <p className="mt-3 min-w-56 opacity-0 transition-opacity delay-150 duration-300 group-hover:opacity-100 pointer-coarse:opacity-100">
                     <span className="block text-sm font-semibold text-white">
                       {fellow.name}
                     </span>

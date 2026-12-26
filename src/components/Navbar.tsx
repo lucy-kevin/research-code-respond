@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
@@ -29,11 +29,26 @@ const ECOSYSTEM_LINKS = [
 export default function Navbar() {
   const [flyoutOpen, setFlyoutOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+
+  // Touch screens: close the flyout when the user taps anywhere outside the header.
+  useEffect(() => {
+    function onPointerDown(e: PointerEvent) {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+        setFlyoutOpen(false);
+      }
+    }
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, []);
 
   return (
     <header
+      ref={headerRef}
       className="fixed top-0 left-0 right-0 z-50"
-      onMouseLeave={() => setFlyoutOpen(false)}
+      onPointerLeave={(e) => {
+        if (e.pointerType === "mouse") setFlyoutOpen(false);
+      }}
     >
       <nav className="bg-[#FAF9F5]/85 backdrop-blur-md border-b border-[#1A1A1A]/8">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -56,7 +71,14 @@ export default function Navbar() {
                 link.hasFlyout ? (
                   <button
                     key={link.label}
-                    onMouseEnter={() => setFlyoutOpen(true)}
+                    onPointerEnter={(e) => {
+                      if (e.pointerType === "mouse") setFlyoutOpen(true);
+                    }}
+                    onPointerDown={(e) => {
+                      // Touch and pen: a tap toggles the flyout (mouse uses hover).
+                      if (e.pointerType !== "mouse") setFlyoutOpen((open) => !open);
+                    }}
+                    aria-expanded={flyoutOpen}
                     className={`rounded-full px-4 py-2 text-[15px] transition-colors duration-200 ${
                       flyoutOpen
                         ? "text-[#6B21E8]"
@@ -69,7 +91,9 @@ export default function Navbar() {
                   <Link
                     key={link.label}
                     href={link.href}
-                    onMouseEnter={() => setFlyoutOpen(false)}
+                    onPointerEnter={(e) => {
+                      if (e.pointerType === "mouse") setFlyoutOpen(false);
+                    }}
                     className="rounded-full px-4 py-2 text-[15px] text-[#4B5563] transition-colors duration-200 hover:text-[#1A1A1A]"
                   >
                     {link.label}

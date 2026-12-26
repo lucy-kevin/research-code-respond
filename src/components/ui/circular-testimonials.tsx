@@ -253,8 +253,10 @@ export const CircularTestimonials = ({
               style={{
                 backgroundColor: hoverPrev ? colorArrowHoverBg : colorArrowBg,
               }}
-              onMouseEnter={() => setHoverPrev(true)}
-              onMouseLeave={() => setHoverPrev(false)}
+              onPointerEnter={(e) => {
+                if (e.pointerType === "mouse") setHoverPrev(true);
+              }}
+              onPointerLeave={() => setHoverPrev(false)}
               aria-label="Previous testimonial"
             >
               <ArrowLeft size={24} color={colorArrowFg} />
@@ -265,8 +267,10 @@ export const CircularTestimonials = ({
               style={{
                 backgroundColor: hoverNext ? colorArrowHoverBg : colorArrowBg,
               }}
-              onMouseEnter={() => setHoverNext(true)}
-              onMouseLeave={() => setHoverNext(false)}
+              onPointerEnter={(e) => {
+                if (e.pointerType === "mouse") setHoverNext(true);
+              }}
+              onPointerLeave={() => setHoverNext(false)}
               aria-label="Next testimonial"
             >
               <ArrowRight size={24} color={colorArrowFg} />
