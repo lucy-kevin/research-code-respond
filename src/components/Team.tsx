@@ -129,6 +129,20 @@ export default function Team({
           ))}
         </div>
 
+        {/* ── 2026 contributors ── */}
+        <motion.p
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.7, ease: EASE }}
+          className="mt-14 text-sm leading-relaxed text-[#6B7280]"
+        >
+          <span className="font-medium text-[#1A1A1A]">
+            {content.contributors.label}:
+          </span>{" "}
+          {content.contributors.names.join(" · ")}
+        </motion.p>
+
         {/* ── Values ── */}
         <motion.p
           initial={{ opacity: 0 }}
@@ -149,7 +163,7 @@ export default function Team({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.6, delay: (i % 3) * 0.08, ease: EASE }}
-                className="group relative flex min-h-[220px] flex-col rounded-2xl bg-[#4C0F9E] p-7 transition-[transform,background-color] duration-300 ease-out hover:scale-[1.03] hover:bg-[#6B21E8]"
+                className="group relative flex min-h-[220px] flex-col rounded-2xl bg-[#4C0F9E] p-7 transition-[transform,background-color] duration-300 ease-out hover:scale-[1.03] motion-reduce:hover:scale-100 hover:bg-[#6B21E8]"
               >
                 <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C084FC]">
                   {value.code}

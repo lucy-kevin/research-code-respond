@@ -12,9 +12,8 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 const TRACKS = [
   "All",
   "Data for Social Good",
-  "Frontend Web Development",
-  "Backend Engineering",
-  "Mobile Development",
+  "Frontend Web Development (React)",
+  "Backend Development",
 ];
 
 function excerpt(text: string, max = 130) {
@@ -129,13 +128,13 @@ export default function FellowsGrid({
                     sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
                   />
                   {/* Story layer — their "why I joined", revealed on hover */}
-                  <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/85 via-black/35 to-transparent p-4 opacity-0 transition-opacity duration-500 group-hover:opacity-100 pointer-coarse:opacity-100">
+                  <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/85 via-black/35 to-transparent p-4 opacity-0 transition-opacity duration-500 group-hover:opacity-100 pointer-coarse:opacity-100 motion-reduce:transition-none">
                     {fellow.why && (
-                      <p className="text-[11px] italic leading-relaxed text-white/90 opacity-0 transition-opacity delay-150 duration-300 line-clamp-5 group-hover:opacity-100 pointer-coarse:opacity-100">
+                      <p className="text-[11px] italic leading-relaxed text-white/90 opacity-0 transition-opacity delay-150 duration-300 line-clamp-5 group-hover:opacity-100 pointer-coarse:opacity-100 motion-reduce:transition-none">
                         &ldquo;{excerpt(fellow.why)}&rdquo;
                       </p>
                     )}
-                    <p className="mt-2 text-[11px] font-medium text-white/70 opacity-0 transition-opacity delay-100 duration-300 group-hover:opacity-100 pointer-coarse:opacity-100">
+                    <p className="mt-2 text-[11px] font-medium text-white/70 opacity-0 transition-opacity delay-100 duration-300 group-hover:opacity-100 pointer-coarse:opacity-100 motion-reduce:transition-none">
                       {fellow.track || fellow.profession}
                     </p>
                   </div>

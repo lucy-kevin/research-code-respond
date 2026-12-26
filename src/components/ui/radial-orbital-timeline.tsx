@@ -211,7 +211,7 @@ export default function RadialOrbitalTimeline({
               >
                 {/* Outer Energy Layer Halo */}
                 <div
-                  className={`absolute rounded-full -inset-4 transition-opacity duration-500 ${isPulsing ? "animate-pulse" : "opacity-40 group-hover:opacity-100"}`}
+                  className={`absolute rounded-full -inset-4 transition-opacity duration-500 ${isPulsing ? "animate-pulse motion-reduce:animate-none" : "opacity-40 group-hover:opacity-100"} motion-reduce:transition-none`}
                   style={{
                     background: `radial-gradient(circle, rgba(107,33,232,0.15) 0%, rgba(0,0,0,0) 70%)`,
                     width: `${item.energy * 0.6 + 48}px`,

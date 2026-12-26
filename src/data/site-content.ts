@@ -154,24 +154,23 @@ export const SITE_CONTENT = {
     eyebrow: "Academy",
     heading: "Research Code Academy — Bootcamp 2026.",
     subheading:
-      "A twelve-week, fully online program running June to August 2026. 700+ applications, 53 fellows selected from 14 countries, across five specialist tracks.",
+      "A twelve-week, fully online program running June to August 2026. 700+ applications and 53 fellows selected from 14 countries. Every fellow chose one of three main tracks and completed Human-Centered Design research, which was compulsory for everyone.",
     applyLabel: "Meet the graduates",
     toolbarText: "RCR.ACADEMY / COHORT-2026 / COMPLETED",
     statusText: "COHORT COMPLETE",
     metrics: [
       { value: "12", unit: "WKS", label: "Bootcamp Duration", sub: "Fully online, June – August 2026" },
       { value: "700", unit: "+", label: "Applications", sub: "53 fellows selected from 14 countries" },
-      { value: "05", unit: "TRK", label: "Specialist Tracks", sub: "One learner, one deep vertical" },
+      { value: "03", unit: "TRK", label: "Main Tracks", sub: "Every fellow chose one" },
     ],
     progressLabel: "2026 COHORT",
     progressText: "53 fellows · 14 countries · 6 community problems",
     progressPercent: 100,
     tracks: [
-      "Human-Centered Design",
+      "Frontend Web Development (React)",
+      "Backend Development",
       "Data for Social Good",
-      "Frontend Web Development",
-      "Mobile Development",
-      "Backend Engineering",
+      "Human-Centered Design (compulsory)",
     ],
   },
 
@@ -242,8 +241,14 @@ export const SITE_CONTENT = {
       { name: "Kevin Ziyada Aseru", role: "Co-founder & Lead Technologist", initials: "KA", photoUrl: "" },
       { name: "Suzan Ayikoru", role: "Dissemination & Outreach Lead", initials: "SA", photoUrl: "" },
       { name: "Elizabeth Saidi", role: "Education & Mentorship Lead", initials: "ES", photoUrl: "" },
-      { name: "Maria Gonzaga Nnabakka", role: "Education & Mentorship Lead", initials: "MG", photoUrl: "/team/maria-gonzaga.jpg" },
     ],
+    contributors: {
+      label: "Thank you to our 2026 contributors",
+      names: [
+        "Mercy Ogero (Education & Mentorship Lead)",
+        "Maria Gonzaga Nnabakka",
+      ],
+    },
   },
 
   partnership: {
@@ -306,6 +311,17 @@ export const SITE_CONTENT = {
     // Newest first. Each entry is one moment on the timeline.
     list: [
       {
+        date: "August 2026",
+        year: "2026",
+        title: "RCA Bootcamp 2026 — Demo Day",
+        category: "Academy",
+        location: "Online",
+        blurb:
+          "The 2026 cohort closed twelve weeks of research, design, and code by presenting their solutions to six real community problems.",
+        photoUrl: "/photos/hero.jpg",
+        href: "",
+      },
+      {
         date: "June 2026",
         year: "2026",
         title: "Research Code Academy — Cohort 2026 Kickoff",
@@ -357,21 +373,21 @@ export const SITE_CONTENT = {
     subheading: "Products and research the studio is working on, in the open.",
     items: [
       {
-        label: "Programme 01 — Platform",
+        label: "Programme 01 — In development",
         title: "Unmuted",
         desc: "An NLP-powered platform for documenting workplace sexism, built on a zero-data-retention design.",
         linkLabel: "",
         href: "",
       },
       {
-        label: "Programme 02 — Open source",
+        label: "Programme 02 — Open source · In development",
         title: "VSLA Ledger",
         desc: "An open-source, offline-first Flutter app with USSD access for village savings and loan associations.",
         linkLabel: "View on GitHub",
         href: "https://github.com/lucy-kevin/VSLA-Ledger",
       },
       {
-        label: "Programme 03 — Research",
+        label: "Programme 03 — Early research",
         title: "Household cooking fuel",
         desc: "Early research into what drives Ugandan households to choose charcoal or firewood.",
         linkLabel: "",
@@ -391,7 +407,7 @@ export const SITE_CONTENT = {
       },
       {
         title: "IndabaX DRC 2026",
-        desc: "“Teaching Machines to Hear African Languages” by Kevin Ziyada Aseru, on Luganda speech recognition. Online, 26 November 2026.",
+        desc: "Kevin Ziyada Aseru presented “Teaching Machines to Hear African Languages” on Luganda speech recognition, online, on 26 November 2026.",
       },
     ],
     honours: [

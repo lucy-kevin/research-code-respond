@@ -42,7 +42,7 @@ export default function Programmes({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.6, delay: (i % 3) * 0.08, ease: EASE }}
-              className="flex h-full min-h-[260px] flex-col rounded-2xl bg-[#4C0F9E] p-7 transition-[transform,background-color] duration-300 ease-out hover:scale-[1.03] hover:bg-[#6B21E8]"
+              className="flex h-full min-h-[260px] flex-col rounded-2xl bg-[#4C0F9E] p-7 transition-[transform,background-color] duration-300 ease-out hover:scale-[1.03] motion-reduce:hover:scale-100 hover:bg-[#6B21E8]"
             >
               <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#C084FC]">
                 {item.label}

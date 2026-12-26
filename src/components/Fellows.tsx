@@ -61,7 +61,7 @@ export default function Fellows({
               <Link
                 key={fellow.name}
                 href="/academy#fellows"
-                className="group relative flex-1 cursor-pointer overflow-hidden rounded-2xl transition-[flex-grow] duration-500 ease-out hover:flex-[3.8]"
+                className="group relative flex-1 cursor-pointer overflow-hidden rounded-2xl transition-[flex-grow] duration-500 ease-out hover:flex-[3.8] motion-reduce:transition-none"
               >
                 {fellow.photo && (
                   <Image
@@ -73,11 +73,11 @@ export default function Fellows({
                   />
                 )}
                 {/* Story layer — their "why I joined", revealed on hover */}
-                <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/85 via-black/35 to-transparent p-6 opacity-0 transition-opacity duration-500 group-hover:opacity-100 pointer-coarse:opacity-100">
-                  <p className="min-w-56 text-xs italic leading-relaxed text-white/90 opacity-0 transition-opacity delay-200 duration-300 line-clamp-5 group-hover:opacity-100 pointer-coarse:opacity-100">
+                <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/85 via-black/35 to-transparent p-6 opacity-0 transition-opacity duration-500 group-hover:opacity-100 pointer-coarse:opacity-100 motion-reduce:transition-none">
+                  <p className="min-w-56 text-xs italic leading-relaxed text-white/90 opacity-0 transition-opacity delay-200 duration-300 line-clamp-5 group-hover:opacity-100 pointer-coarse:opacity-100 motion-reduce:transition-none">
                     &ldquo;{excerpt(fellow.why, 150)}&rdquo;
                   </p>
-                  <p className="mt-3 min-w-56 opacity-0 transition-opacity delay-150 duration-300 group-hover:opacity-100 pointer-coarse:opacity-100">
+                  <p className="mt-3 min-w-56 opacity-0 transition-opacity delay-150 duration-300 group-hover:opacity-100 pointer-coarse:opacity-100 motion-reduce:transition-none">
                     <span className="block text-sm font-semibold text-white">
                       {fellow.name}
                     </span>

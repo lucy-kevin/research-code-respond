@@ -43,8 +43,8 @@ const EMPTY: Omit<FellowRow, "id"> = {
 const TRACKS = [
   "",
   "Data for Social Good",
-  "Frontend Web Development",
-  "Backend Engineering",
+  "Frontend Web Development (React)",
+  "Backend Development",
   "Mobile Development",
   "Human-Centered Design",
 ];
