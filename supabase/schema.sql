@@ -1,6 +1,8 @@
 -- Research Code Respond — content schema
 -- Run this once in the Supabase SQL Editor (Dashboard → SQL Editor → New query).
--- Idempotent: safe to re-run after every update.
+-- Safe to re-run: every statement is idempotent, and the one-time staff
+-- bootstrap only runs while the staff table is empty. Take a backup before
+-- running this against a live project.
 
 -- ── Staff & roles ─────────────────────────────────────────────────────
 -- Every admin-portal user gets a row here. Roles:
@@ -37,10 +39,12 @@ create policy "Admins manage staff"
   using (public.staff_role() = 'admin')
   with check (public.staff_role() = 'admin');
 
--- Bootstrap: anyone who already had a login becomes an admin, so the
--- existing account keeps full access when this schema first runs.
+-- Bootstrap (one-time): when the staff table is empty, existing logins become
+-- admins so the current account keeps access. Once staff exists, re-running
+-- this file never promotes anyone.
 insert into public.staff (user_id, email, role)
 select id, coalesce(email, id::text), 'admin' from auth.users
+where not exists (select 1 from public.staff)
 on conflict (user_id) do nothing;
 
 -- ── Audit log ─────────────────────────────────────────────────────────
@@ -82,8 +86,10 @@ begin
     lower(tg_op),
     tg_table_name,
     coalesce(rec ->> 'id', rec ->> 'key', rec ->> 'user_id', ''),
-    case when tg_op = 'UPDATE'
-      then jsonb_build_object('old', to_jsonb(old), 'new', to_jsonb(new))
+    case
+      when tg_table_name in ('messages', 'subscribers', 'event_registrations') then null
+      when tg_op = 'UPDATE'
+        then jsonb_build_object('old', to_jsonb(old), 'new', to_jsonb(new))
       else rec
     end
   );
@@ -104,6 +110,9 @@ create table if not exists public.fellows (
   hope text not null default '',
   photo_url text,
   featured boolean not null default false,
+  graduated boolean not null default false,
+  cohort text not null default '',
+  problem text not null default '',
   sort_order integer not null default 0,
   created_at timestamptz not null default now()
 );
@@ -313,3 +322,51 @@ drop trigger if exists audit_staff on public.staff;
 create trigger audit_staff
   after insert or update or delete on public.staff
   for each row execute function public.log_audit();
+
+-- ── Newsletter send log & message rate limit ───────────────────────────
+-- 1. Send log: one row per (post, subscriber) once Resend has accepted the email.
+--    Lets a failed send resume without emailing people twice.
+create table if not exists public.newsletter_sends (
+  post_id uuid not null references public.posts(id) on delete cascade,
+  email text not null,
+  sent_at timestamptz not null default now(),
+  primary key (post_id, email)
+);
+
+alter table public.newsletter_sends enable row level security;
+
+drop policy if exists "Staff can read send log" on public.newsletter_sends;
+create policy "Staff can read send log"
+  on public.newsletter_sends for select to authenticated
+  using (public.staff_role() is not null);
+
+drop policy if exists "Editors can record sends" on public.newsletter_sends;
+create policy "Editors can record sends"
+  on public.newsletter_sends for insert to authenticated
+  with check (public.staff_role() in ('admin', 'editor'));
+
+-- 2. Rate limit: at most 3 contact messages per address per hour.
+--    (Per-address, because the database cannot see the sender's IP.)
+create or replace function public.limit_message_rate()
+returns trigger
+language plpgsql security definer set search_path = public
+as $$
+begin
+  if (
+    select count(*) from public.messages
+    where lower(email) = lower(new.email)
+      and created_at > now() - interval '1 hour'
+  ) >= 3 then
+    raise exception 'Too many messages from this address. Please try again later.'
+      using errcode = 'P0001';
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists limit_messages on public.messages;
+create trigger limit_messages
+  before insert on public.messages
+  for each row execute function public.limit_message_rate();
+
+

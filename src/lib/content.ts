@@ -14,6 +14,9 @@ interface FellowRow {
   hope: string;
   photo_url: string | null;
   featured: boolean;
+  graduated: boolean;
+  cohort: string;
+  problem: string;
 }
 
 /**
@@ -31,7 +34,7 @@ export async function getFellows(): Promise<Fellow[]> {
     const { data, error } = await supabase
       .from("fellows")
       .select(
-        "name, country, code, track, profession, bio, why, hope, photo_url, featured"
+        "name, country, code, track, profession, bio, why, hope, photo_url, featured, graduated, cohort, problem"
       )
       .order("sort_order", { ascending: true })
       .order("name", { ascending: true });
@@ -49,6 +52,9 @@ export async function getFellows(): Promise<Fellow[]> {
       hope: r.hope,
       photo: r.photo_url ?? undefined,
       featured: r.featured || undefined,
+      graduated: r.graduated || undefined,
+      cohort: r.cohort || undefined,
+      problem: r.problem || undefined,
     }));
   } catch {
     return LOCAL_FELLOWS;

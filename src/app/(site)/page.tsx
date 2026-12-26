@@ -5,6 +5,8 @@ import Problems from "@/components/Problems";
 import Fellows from "@/components/Fellows";
 import Partners from "@/components/Partners";
 import JoinCta from "@/components/JoinCta";
+import Recognition from "@/components/Recognition";
+import Graduates from "@/components/Graduates";
 import { getFellows, getSiteContent } from "@/lib/content";
 
 export const revalidate = 60;
@@ -23,6 +25,8 @@ export default async function Home() {
       <Problems content={content.problems} />
       <Fellows fellows={fellows} content={content.fellowsSection} />
       <Partners content={content.partners} />
+      <Recognition content={content.recognition} />
+      <Graduates fellows={fellows} content={content.graduates} variant="teaser" />
       <JoinCta content={content.joinCta} />
     </main>
   );

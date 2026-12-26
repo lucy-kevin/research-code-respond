@@ -19,6 +19,9 @@ interface FellowRow {
   hope: string;
   photo_url: string | null;
   featured: boolean;
+  graduated: boolean;
+  cohort: string;
+  problem: string;
 }
 
 const EMPTY: Omit<FellowRow, "id"> = {
@@ -32,6 +35,9 @@ const EMPTY: Omit<FellowRow, "id"> = {
   hope: "",
   photo_url: null,
   featured: false,
+  graduated: false,
+  cohort: "",
+  problem: "",
 };
 
 const TRACKS = [
@@ -339,6 +345,13 @@ export default function AdminFellows() {
                   ))}
                 </select>
               </Field>
+              <Field label="Community problem worked on">
+                <input
+                  value={form.problem}
+                  onChange={(e) => setForm({ ...form, problem: e.target.value })}
+                  className={inputCls}
+                />
+              </Field>
               <Field label="Photo">
                 <input
                   type="file"
@@ -384,6 +397,17 @@ export default function AdminFellows() {
                   className="h-4 w-4 accent-[#6B21E8]"
                 />
                 Featured on the homepage strip
+              </label>
+              <label className="flex items-center gap-2 text-sm text-[#4B5563]">
+                <input
+                  type="checkbox"
+                  checked={form.graduated}
+                  onChange={(e) =>
+                    setForm({ ...form, graduated: e.target.checked })
+                  }
+                  className="h-4 w-4 accent-[#6B21E8]"
+                />
+                Graduate of the 2026 bootcamp (shown in &ldquo;Our graduates&rdquo;)
               </label>
             </div>
 

@@ -3,6 +3,7 @@ import Academy from "@/components/Academy";
 import FellowsGrid from "@/components/FellowsGrid";
 import FellowVoices from "@/components/FellowVoices";
 import Problems from "@/components/Problems";
+import Graduates from "@/components/Graduates";
 import PageBanner from "@/components/PageBanner";
 import { getFellows, getSiteContent } from "@/lib/content";
 
@@ -11,7 +12,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Academy — Research Code Respond",
   description:
-    "Research Code Academy Bootcamp 2026: a 12-week fully online program running June 1 to August 29, 2026, with 30 of 50 seats held by women in tech, across five specialist tracks.",
+    "Research Code Academy Bootcamp 2026: a 12-week fully online program running June to August 2026. 53 fellows from 14 countries completed it, working on six real community problems.",
 };
 
 export default async function AcademyPage() {
@@ -33,6 +34,7 @@ export default async function AcademyPage() {
       <Problems content={content.problems} />
       <FellowVoices fellows={fellows} content={content.trust} />
       <FellowsGrid fellows={fellows} />
+      <Graduates fellows={fellows} content={content.graduates} />
     </main>
   );
 }

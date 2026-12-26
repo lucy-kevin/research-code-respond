@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Partnership from "@/components/Partnership";
 import Partners from "@/components/Partners";
+import PartnerHelp from "@/components/PartnerHelp";
 import PageBanner from "@/components/PageBanner";
 import { getSiteContent } from "@/lib/content";
 
@@ -25,6 +26,7 @@ export default async function PartnerPage() {
         variant="grape"
       />
       <Partnership content={content.partnership} />
+      <PartnerHelp content={content.partnerHelp} />
       <Partners content={content.partners} />
     </main>
   );

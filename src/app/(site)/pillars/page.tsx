@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PillarOrbits from "@/components/PillarOrbits";
 import PageBanner from "@/components/PageBanner";
+import Programmes from "@/components/Programmes";
 import JoinCta from "@/components/JoinCta";
 import { getSiteContent } from "@/lib/content";
 
@@ -25,6 +26,7 @@ export default async function PillarsPage() {
         variant="grape"
       />
       <PillarOrbits content={content.pillars} />
+      <Programmes content={content.programmes} />
       <JoinCta content={content.joinCta} />
     </main>
   );

@@ -8,7 +8,12 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 type ImpactContent = typeof SITE_CONTENT.impact;
 
-/** Counts from 0 up to the number inside `value` (e.g. "200+") once visible. */
+/**
+ * Counts up to the number inside `value` (e.g. "200+") once visible.
+ * The real number is rendered on the server and on first paint, so
+ * search engines and no-JS visitors see it; the count-up only starts
+ * after the element scrolls into view.
+ */
 function CountUp({ value }: { value: string }) {
   const match = value.match(/^(\D*)(\d+)(.*)$/);
   const target = match ? parseInt(match[2], 10) : null;
@@ -17,7 +22,8 @@ function CountUp({ value }: { value: string }) {
 
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
-  const [display, setDisplay] = useState(0);
+  const [animating, setAnimating] = useState(false);
+  const [display, setDisplay] = useState<number | null>(null);
 
   useEffect(() => {
     if (!inView || target === null) return;
@@ -27,6 +33,7 @@ function CountUp({ value }: { value: string }) {
     const tick = (now: number) => {
       const progress = Math.min(1, (now - start) / duration);
       const eased = 1 - Math.pow(1 - progress, 3);
+      setAnimating(true);
       setDisplay(Math.round(eased * target));
       if (progress < 1) raf = requestAnimationFrame(tick);
     };
@@ -35,10 +42,11 @@ function CountUp({ value }: { value: string }) {
   }, [inView, target]);
 
   if (target === null) return <span>{value}</span>;
+  const shown = animating && display !== null ? display : target;
   return (
     <span ref={ref}>
       {prefix}
-      {display}
+      {shown}
       {suffix}
     </span>
   );

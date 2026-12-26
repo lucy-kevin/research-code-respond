@@ -9,7 +9,7 @@ export const SITE_CONTENT = {
   hero: {
     eyebrow: "Kampala, Uganda · Innovation for Community Impact",
     line1: "Research",
-    line2: "Code Resolve",
+    line2: "Code Respond",
     line3: "",
     positioning:
       "A nonprofit research and technology studio in Kampala — building ethical digital solutions with the communities they serve.",
@@ -69,31 +69,37 @@ export const SITE_CONTENT = {
     eyebrow: "On the workbench",
     heading: "Problems we're solving right now",
     subheading:
-      "Every 2026 bootcamp team is paired with a real community problem, researched and validated before a line of code is written.",
+      "Every 2026 bootcamp team worked on a real community problem, researched and validated before a line of code was written.",
     items: [
       {
         title: "Mobile money fraud",
         desc: "Mobile money fraud via WhatsApp account takeover — protecting users from social-engineering attacks on their wallets.",
+        repo: "https://github.com/Research-Code-Resolve/Mobile-Money-Fraud-Through-Whatsapp-Account-Takeover-In-Kenya",
       },
       {
         title: "SRHR access for young women",
         desc: "Inaccessible sexual and reproductive health services for adolescent girls and young women.",
+        repo: "https://github.com/Research-Code-Resolve/Inaccessible-SRHR-Services-For-Adolescent-Girls-and-Young-Women",
       },
       {
         title: "Mental health first aid",
         desc: "Absence of culturally appropriate mental health first aid resources for African communities.",
+        repo: "https://github.com/Research-Code-Resolve/Absence-of-Culturally-Appropriate-Mental-Health-First-Aid-Resources",
       },
       {
         title: "Refugee language barriers",
         desc: "Language barriers preventing refugees from accessing essential services.",
+        repo: "https://github.com/Research-Code-Resolve/Language-Barriers-Preventing-Refugees-From-Accessing-Services",
       },
       {
         title: "GBV survivor safety",
         desc: "Gender-based violence survivors cannot locate safe shelters in real time.",
+        repo: "https://github.com/Research-Code-Resolve/GBV-Survivors-Cannot-Locate-Safe-Shelters-in-real-time",
       },
       {
         title: "Youth service referrals",
         desc: "Lack of real-time referral coordination for vulnerable youth services.",
+        repo: "https://github.com/Research-Code-Resolve/Real-time-referral-coordination-for-vulnerable-youth-services",
       },
     ],
   },
@@ -126,18 +132,18 @@ export const SITE_CONTENT = {
   },
 
   joinCta: {
-    heading: "The 2026 cohort is in session",
-    body: "Fifty-four fellows from fourteen countries are twelve weeks deep into research, design, and code — building solutions to six real community problems. Applications for the next cohort open soon; write to us to be first in line.",
-    primaryLabel: "Meet the cohort",
-    primaryHref: "/academy",
-    secondaryLabel: "Write to us",
-    secondaryHref: "/contact",
+    heading: "The 2026 cohort is complete",
+    body: "53 fellows from 14 countries completed twelve weeks of research, design, and code, building solutions to six real community problems. The 2027 cohort adds a Mobile Development (Flutter) track. Register your interest to be first in line.",
+    primaryLabel: "Register your interest",
+    primaryHref: "/contact",
+    secondaryLabel: "Meet the graduates",
+    secondaryHref: "/academy#graduates",
   },
 
   footer: {
     blurb:
       "We merge rigorous social research with innovative technology to tackle Uganda's most pressing community challenges.",
-    email: "info@researchcoderesolve.org",
+    email: "info@researchcoderespond.org",
     location: "Kampala, Uganda",
     tagline: "Innovation for Community Impact.",
     watermark: "Research. Code. Respond.",
@@ -148,18 +154,18 @@ export const SITE_CONTENT = {
     eyebrow: "Academy",
     heading: "Research Code Academy — Bootcamp 2026.",
     subheading:
-      "A twelve-week, fully online program running June 1 to August 29, 2026 — fifty seats, thirty of them held by women in tech, across five specialist tracks.",
-    applyLabel: "Meet the fellows",
-    toolbarText: "RCR.ACADEMY / COHORT-2026 / LIVE",
-    statusText: "COHORT IN SESSION",
+      "A twelve-week, fully online program running June to August 2026. 700+ applications, 53 fellows selected from 14 countries, across five specialist tracks.",
+    applyLabel: "Meet the graduates",
+    toolbarText: "RCR.ACADEMY / COHORT-2026 / COMPLETED",
+    statusText: "COHORT COMPLETE",
     metrics: [
-      { value: "12", unit: "WKS", label: "Bootcamp Duration", sub: "Fully online, June 1 – August 29, 2026" },
-      { value: "30", unit: "/50", label: "Spots for Women in Tech", sub: "60% of the cohort, reserved by design" },
+      { value: "12", unit: "WKS", label: "Bootcamp Duration", sub: "Fully online, June – August 2026" },
+      { value: "700", unit: "+", label: "Applications", sub: "53 fellows selected from 14 countries" },
       { value: "05", unit: "TRK", label: "Specialist Tracks", sub: "One learner, one deep vertical" },
     ],
-    progressLabel: "WOMEN-IN-TECH ALLOCATION",
-    progressText: "30 / 50 — 60%",
-    progressPercent: 60,
+    progressLabel: "2026 COHORT",
+    progressText: "53 fellows · 14 countries · 6 community problems",
+    progressPercent: 100,
     tracks: [
       "Human-Centered Design",
       "Data for Social Good",
@@ -286,17 +292,16 @@ export const SITE_CONTENT = {
     upcomingSubheading:
       "Register and the meeting invite lands in your inbox before the event.",
     // slug is the registration key — keep it stable once people have registered.
-    upcoming: [
-      {
-        slug: "rca-demo-day-2026",
-        dateISO: "2026-08-29",
-        title: "RCA Bootcamp 2026 — Demo Day",
-        category: "Academy",
-        location: "Online · Google Meet",
-        blurb:
-          "The 2026 cohort closes twelve weeks of research, design, and code with live demos of their solutions to six real community problems. Open to partners, press, and anyone curious.",
-      },
-    ],
+    // No upcoming events right now. The 2026 Demo Day (29 Aug 2026) has passed;
+    // add it to `list` once its outcome is confirmed.
+    upcoming: [] as {
+      slug: string;
+      dateISO: string;
+      title: string;
+      category: string;
+      location: string;
+      blurb: string;
+    }[],
     pastHeading: "Past events",
     // Newest first. Each entry is one moment on the timeline.
     list: [
@@ -307,7 +312,7 @@ export const SITE_CONTENT = {
         category: "Academy",
         location: "Online · Kampala",
         blurb:
-          "Fifty-four fellows from fourteen countries opened twelve weeks of research, design, and code — meeting their tracks, mentors, and the six community problems they'd spend the cohort solving.",
+          "Fifty-three fellows from fourteen countries opened twelve weeks of research, design, and code — meeting their tracks, mentors, and the six community problems they'd spend the cohort solving.",
         photoUrl: "/photos/card1.jpg",
         href: "/academy",
       },
@@ -345,6 +350,100 @@ export const SITE_CONTENT = {
         href: "",
       },
     ],
+  },
+  programmes: {
+    eyebrow: "Programmes",
+    heading: "What we're building",
+    subheading: "Products and research the studio is working on, in the open.",
+    items: [
+      {
+        label: "Programme 01 — Platform",
+        title: "Unmuted",
+        desc: "An NLP-powered platform for documenting workplace sexism, built on a zero-data-retention design.",
+        linkLabel: "",
+        href: "",
+      },
+      {
+        label: "Programme 02 — Open source",
+        title: "VSLA Ledger",
+        desc: "An open-source, offline-first Flutter app with USSD access for village savings and loan associations.",
+        linkLabel: "View on GitHub",
+        href: "https://github.com/lucy-kevin/VSLA-Ledger",
+      },
+      {
+        label: "Programme 03 — Research",
+        title: "Household cooking fuel",
+        desc: "Early research into what drives Ugandan households to choose charcoal or firewood.",
+        linkLabel: "",
+        href: "",
+      },
+    ],
+  },
+
+  recognition: {
+    eyebrow: "Talks & recognition",
+    heading: "Sharing the work",
+    subheading: "Talks and honours from the studio's co-founders.",
+    talks: [
+      {
+        title: "droidcon Uganda 2026",
+        desc: "Co-founders Kevin Ziyada Aseru and Julian Zaabu Kayikayi on open-source, local-first mobile apps.",
+      },
+      {
+        title: "IndabaX DRC 2026",
+        desc: "“Teaching Machines to Hear African Languages” by Kevin Ziyada Aseru, on Luganda speech recognition. Online, 26 November 2026.",
+      },
+    ],
+    honours: [
+      {
+        title: "Women in Focus Honoree (AORAI), 2025",
+        desc: "Kevin Ziyada Aseru.",
+      },
+      {
+        title: "First Runners Up, Africa's Talking Women in Tech Hackathon",
+        desc: "Kampala, 2026. Kevin Ziyada Aseru.",
+      },
+    ],
+  },
+
+  partnerHelp: {
+    eyebrow: "Get involved",
+    heading: "How you can help",
+    subheading:
+      "Every RCR staff member is a part-time volunteer. Here is how organisations can help the work continue.",
+    items: [
+      {
+        title: "Fund facilitators",
+        desc: "Funding to pay facilitators is our biggest need.",
+      },
+      {
+        title: "Mentor or guest-teach",
+        desc: "Researchers and engineers can run sessions for the bootcamp, including remotely.",
+      },
+      {
+        title: "Data, compute and tools",
+        desc: "Support for datasets, cloud credits or tooling.",
+      },
+      {
+        title: "Placements",
+        desc: "Internships or projects for bootcamp graduates.",
+      },
+    ],
+    ctaLabel: "Talk to us about partnering",
+    ctaHref: "/contact",
+  },
+
+  graduates: {
+    eyebrow: "Bootcamp 2026 · Graduates",
+    heading: "Our graduates",
+    subheading:
+      "Fellows who completed the 2026 bootcamp, and the community problem they worked on.",
+    resultsLine:
+      "700+ applications · 53 fellows selected from 14 countries · 12 weeks, fully online",
+    countLine:
+      "24 graduates: 11 in Data for Social Good, 9 in Frontend Web Development and 4 in Backend Development.",
+    teaserLinkLabel: "Meet the graduates",
+    teaserHref: "/academy#graduates",
   },
 };
 

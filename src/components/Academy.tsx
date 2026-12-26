@@ -46,7 +46,7 @@ export default function Academy({
             </p>
           </div>
           <a
-            href="/partner"
+            href="#graduates"
             className="group inline-flex w-fit items-center gap-2 rounded-full bg-[#1A1A1A] px-7 py-3.5 text-[15px] font-medium text-white transition-colors duration-300 hover:bg-[#6B21E8]"
           >
             {content.applyLabel}

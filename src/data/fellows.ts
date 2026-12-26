@@ -10,12 +10,20 @@ export interface Fellow {
   photo?: string;
   
   featured?: boolean;
+  /** Completed the 2026 bootcamp. */
+  graduated?: boolean;
+  cohort?: string;
+  /** The community problem the fellow worked on. */
+  problem?: string;
 }
 
 /* Bootcamp 2026 cohort — from the RCA Fellow Confirmation & MOU form */
 export const FELLOWS: Fellow[] = [
   {
     name: "Abraham Woldeselassie",
+    graduated: true,
+    cohort: "2026",
+    problem: "Lack of real-time referral coordination for vulnerable youth services",
     country: "Ethiopia",
     code: "et",
     track: "Data for Social Good",
@@ -27,6 +35,9 @@ export const FELLOWS: Fellow[] = [
   },
   {
     name: "Abubakar Diallo",
+    graduated: true,
+    cohort: "2026",
+    problem: "Inaccessible SRHR services for adolescent girls and young women",
     country: "Liberia",
     code: "lr",
     track: "Data for Social Good",
@@ -38,6 +49,9 @@ export const FELLOWS: Fellow[] = [
   },
   {
     name: "Abubakar Sadiq Adamu",
+    graduated: true,
+    cohort: "2026",
+    problem: "GBV survivors cannot locate safe shelters in real time",
     country: "Nigeria",
     code: "ng",
     track: "Frontend Web Development",
@@ -49,6 +63,9 @@ export const FELLOWS: Fellow[] = [
   },
   {
     name: "Aisha Elfaki Mohamedalamin Elabass",
+    graduated: true,
+    cohort: "2026",
+    problem: "Language barriers preventing refugees from accessing services",
     country: "Sudan",
     code: "sd",
     track: "Frontend Web Development",
@@ -94,6 +111,9 @@ export const FELLOWS: Fellow[] = [
   },
   {
     name: "Anxious Nankunda",
+    graduated: true,
+    cohort: "2026",
+    problem: "Mobile money fraud via WhatsApp account takeover",
     country: "Uganda",
     code: "ug",
     track: "Frontend Web Development",
@@ -160,6 +180,9 @@ export const FELLOWS: Fellow[] = [
   },
   {
     name: "Collins Bebeth Ifunanyachi",
+    graduated: true,
+    cohort: "2026",
+    problem: "Inaccessible SRHR services for adolescent girls and young women",
     country: "Nigeria",
     code: "ng",
     track: "Frontend Web Development",
@@ -171,6 +194,9 @@ export const FELLOWS: Fellow[] = [
   },
   {
     name: "Denis Njoroge Wanjiru",
+    graduated: true,
+    cohort: "2026",
+    problem: "Inaccessible SRHR services for adolescent girls and young women",
     country: "Kenya",
     code: "ke",
     track: "Backend Engineering",
@@ -193,6 +219,9 @@ export const FELLOWS: Fellow[] = [
   },
   {
     name: "Doreen Luhanga",
+    graduated: true,
+    cohort: "2026",
+    problem: "GBV survivors cannot locate safe shelters in real time",
     country: "Malawi",
     code: "mw",
     track: "Data for Social Good",
@@ -238,6 +267,9 @@ export const FELLOWS: Fellow[] = [
   },
   {
     name: "Faiza Aminu",
+    graduated: true,
+    cohort: "2026",
+    problem: "Absence of culturally appropriate mental health first aid resources",
     country: "Nigeria",
     code: "ng",
     track: "Data for Social Good",
@@ -271,6 +303,9 @@ export const FELLOWS: Fellow[] = [
   },
   {
     name: "Isaac Junior Gazemba Ovita",
+    graduated: true,
+    cohort: "2026",
+    problem: "Language barriers preventing refugees from accessing services",
     country: "Kenya",
     code: "ke",
     track: "Data for Social Good",
@@ -315,6 +350,9 @@ export const FELLOWS: Fellow[] = [
   },
   {
     name: "Joy Chepkorir Bett",
+    graduated: true,
+    cohort: "2026",
+    problem: "Inaccessible SRHR services for adolescent girls and young women",
     country: "Kenya",
     code: "ke",
     track: "Backend Engineering",
@@ -338,6 +376,9 @@ export const FELLOWS: Fellow[] = [
   },
   {
     name: "Kiconco Precious Kellen",
+    graduated: true,
+    cohort: "2026",
+    problem: "Mobile money fraud via WhatsApp account takeover",
     country: "Uganda",
     code: "ug",
     track: "Frontend Web Development",
@@ -349,6 +390,9 @@ export const FELLOWS: Fellow[] = [
   },
   {
     name: "Lauriane Mbagdje Dorenan",
+    graduated: true,
+    cohort: "2026",
+    problem: "Language barriers preventing refugees from accessing services",
     country: "Chad",
     code: "td",
     track: "Data for Social Good",
@@ -373,6 +417,9 @@ export const FELLOWS: Fellow[] = [
   },
   {
     name: "Lvy Oguye",
+    graduated: true,
+    cohort: "2026",
+    problem: "Inaccessible SRHR services for adolescent girls and young women",
     country: "Kenya",
     code: "ke",
     track: "Data for Social Good",
@@ -394,6 +441,9 @@ export const FELLOWS: Fellow[] = [
   },
   {
     name: "Mekhoa Dehli Zhou",
+    graduated: true,
+    cohort: "2026",
+    problem: "Language barriers preventing refugees from accessing services",
     country: "Lesotho",
     code: "ls",
     track: "Frontend Web Development",
@@ -415,6 +465,9 @@ export const FELLOWS: Fellow[] = [
   },
   {
     name: "Nakasozi Scholastic",
+    graduated: true,
+    cohort: "2026",
+    problem: "Lack of real-time referral coordination for vulnerable youth services",
     country: "Uganda",
     code: "ug",
     track: "Frontend Web Development",
@@ -437,6 +490,9 @@ export const FELLOWS: Fellow[] = [
   },
   {
     name: "Omonigho Esther Jackson",
+    graduated: true,
+    cohort: "2026",
+    problem: "GBV survivors cannot locate safe shelters in real time",
     country: "Nigeria",
     code: "ng",
     track: "Data for Social Good",
@@ -458,6 +514,9 @@ export const FELLOWS: Fellow[] = [
   },
   {
     name: "Ovayo Mzizi",
+    graduated: true,
+    cohort: "2026",
+    problem: "Language barriers preventing refugees from accessing services",
     country: "South Africa",
     code: "za",
     track: "Data for Social Good",
@@ -469,6 +528,9 @@ export const FELLOWS: Fellow[] = [
   },
   {
     name: "Palesa Emily Thetele",
+    graduated: true,
+    cohort: "2026",
+    problem: "Absence of culturally appropriate mental health first aid resources",
     country: "Lesotho",
     code: "ls",
     track: "Data for Social Good",
@@ -493,6 +555,9 @@ export const FELLOWS: Fellow[] = [
   },
   {
     name: "Rets'epile Mohlalefi",
+    graduated: true,
+    cohort: "2026",
+    problem: "Absence of culturally appropriate mental health first aid resources",
     country: "Lesotho",
     code: "ls",
     track: "Frontend Web Development",
@@ -538,6 +603,9 @@ export const FELLOWS: Fellow[] = [
   },
   {
     name: "Sindrella Acen",
+    graduated: true,
+    cohort: "2026",
+    problem: "Lack of real-time referral coordination for vulnerable youth services",
     country: "Uganda",
     code: "ug",
     track: "Backend Engineering",

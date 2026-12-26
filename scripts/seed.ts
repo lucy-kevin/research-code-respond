@@ -78,6 +78,9 @@ async function main() {
       hope: fellow.hope,
       photo_url,
       featured: fellow.featured ?? false,
+      graduated: fellow.graduated ?? false,
+      cohort: fellow.cohort ?? "",
+      problem: fellow.problem ?? "",
       sort_order: i,
     });
     if (error) {

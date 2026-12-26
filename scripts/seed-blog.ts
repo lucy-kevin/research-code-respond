@@ -1,6 +1,6 @@
 /**
  * One-time import of the blog posts from the previous site
- * (researchcoderesolve.org) into Supabase, cover images included.
+ * (researchcoderespond.org) into Supabase, cover images included.
  *
  * Usage: npx tsx scripts/seed-blog.ts
  */
@@ -20,7 +20,7 @@ const POSTS = [
     title: "The Silence Between Our Data",
     author: "Kevin Ziyada Aseru",
     published_at: "2025-10-25T09:00:00Z",
-    cover: "https://researchcoderesolve.org/images/silent_data.png",
+    cover: "https://researchcoderespond.org/images/silent_data.png",
     excerpt:
       "The deadliest number in African development is not zero; it is the blank cell no one notices until the ambulance, the loan, or the vaccine never arrives.",
     body: `The deadliest number in African development is not zero; it is the blank cell no one notices until the ambulance, the loan, or the vaccine never arrives.
@@ -35,7 +35,7 @@ During the COVID 19 pandemic in Nigeria, Lagos State still relied on paper buria
 
 These examples show that silence is not a passive void; it is an active distortion that reallocates public goods and embeds discrimination into machine learning systems.
 
-At RCR | Research Code Resolve, we treat silence as a first class variable. Our workflow is straightforward:
+At RCR | Research Code Respond, we treat silence as a first class variable. Our workflow is straightforward:
 
 Community co governance: local leaders co write variable definitions before any data are collected.
 
@@ -54,7 +54,7 @@ Blank spreadsheets are not neutral; they are policy decisions written in invisib
     title: "Delayed by Design: Why Africa's Late Start is Its Greatest AI Asset",
     author: "Suzan Ayikoru",
     published_at: "2025-11-22T09:00:00Z",
-    cover: "https://researchcoderesolve.org/images/kenyan_girl.png",
+    cover: "https://researchcoderespond.org/images/kenyan_girl.png",
     excerpt:
       "We don't have to copy yesterday's mistakes. Africa's late start is its superpower, allowing us to leapfrog global AI failures and build ethical, sustainable systems based on Ubuntu.",
     body: `Everyone calls it a "delay." When pundits talk about Artificial Intelligence in Africa, the narrative is almost always about playing catch-up. But what if that timing isn't a deficit? What if it is our greatest strategic advantage? Think about it. We have the luxury of hindsight. We are watching the rest of the world stumble through expensive failures, ethical breaches, and unsustainable energy consumption. Africa has a unique opportunity to skip the "move fast and break things" phase. We don't need to copy yesterday's mistakes; we can leapfrog directly into building AI that is wiser, sustainable, and specifically engineered for our reality. This isn't about slowing down. It's about capitalizing on our position to design systems that work for us, systems grounded in African infrastructure and African values.
