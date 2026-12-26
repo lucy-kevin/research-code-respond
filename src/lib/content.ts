@@ -41,7 +41,7 @@ export async function getFellows(): Promise<Fellow[]> {
 
     if (error || !data || data.length === 0) return LOCAL_FELLOWS;
 
-    return (data as FellowRow[]).map((r) => ({
+    const fellows: Fellow[] = (data as FellowRow[]).map((r) => ({
       name: r.name,
       country: r.country,
       code: r.code,
@@ -56,6 +56,22 @@ export async function getFellows(): Promise<Fellow[]> {
       cohort: r.cohort || undefined,
       problem: r.problem || undefined,
     }));
+
+    // Until the graduates have been marked in the database (see
+    // supabase/data/2026-mark-graduates.sql), nothing is flagged and the
+    // Academy page would be empty. In that one case only, take the graduate
+    // flag, cohort and problem from the bundled data, matched by name. As soon
+    // as any fellow is flagged in Supabase, the database is the source of truth.
+    if (!fellows.some((f) => f.graduated)) {
+      const local = new Map(LOCAL_FELLOWS.map((f) => [f.name, f]));
+      return fellows.map((f) => {
+        const l = local.get(f.name);
+        return l?.graduated
+          ? { ...f, graduated: true, cohort: l.cohort, problem: l.problem }
+          : f;
+      });
+    }
+    return fellows;
   } catch {
     return LOCAL_FELLOWS;
   }
