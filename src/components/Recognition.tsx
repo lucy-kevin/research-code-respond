@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Mic } from "lucide-react";
 import { SITE_CONTENT } from "@/data/site-content";
@@ -8,7 +9,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 type RecognitionContent = typeof SITE_CONTENT.recognition;
 
-type Entry = { title: string; desc: string };
+type Entry = { title: string; desc: string; images?: string[] };
 
 function EntryColumn({
   label,
@@ -42,6 +43,24 @@ function EntryColumn({
             <p className="mt-1.5 text-sm leading-relaxed text-[#6B7280]">
               {entry.desc}
             </p>
+            {entry.images && entry.images.length > 0 && (
+              <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {entry.images.map((src) => (
+                  <div
+                    key={src}
+                    className="relative aspect-[4/3] overflow-hidden rounded-xl border border-[#1A1A1A]/10 bg-[#FAF9F5] p-1.5 transition-transform duration-500 ease-out hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                  >
+                    <Image
+                      src={src}
+                      alt={`${entry.title}, photo from the event`}
+                      fill
+                      sizes="(max-width: 640px) 50vw, 200px"
+                      className="object-contain"
+                    />
+                  </div>
+                ))}
+              </div>
+            )}
           </li>
         ))}
       </ul>
@@ -78,6 +97,25 @@ export default function Recognition({
         <div className="mt-14 max-w-2xl">
           <EntryColumn label="Talks" icon={Mic} entries={content.talks} delay={0} />
         </div>
+
+        {content.photos && content.photos.length > 0 && (
+          <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {content.photos.map((photo) => (
+              <div
+                key={photo.src}
+                className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#1A1A1A]/10 bg-white shadow-sm transition-transform duration-500 ease-out hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+              >
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  fill
+                  sizes="(max-width: 640px) 100vw, 50vw"
+                  className="object-cover"
+                />
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

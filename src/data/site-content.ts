@@ -429,11 +429,25 @@ export const SITE_CONTENT = {
       {
         title: "droidcon Uganda 2026",
         desc: "Co-founders Kevin Ziyada Aseru and Julian Zaabu Kayikayi presented on open-source, local-first mobile apps.",
+        images: [
+          "/talks/droidcon-2026-1.jpg",
+          "/talks/droidcon-2026-2.jpg",
+          "/talks/droidcon-2026-3.jpg",
+        ],
       },
       {
         title: "IndabaX DRC 2026",
         desc: "Kevin Ziyada Aseru presented “Teaching Machines to Hear African Languages” on Luganda speech recognition, online, on 26 November 2026.",
+        images: [
+          "/talks/indabax-2026-slide.jpg",
+          "/talks/indabax-2026-gap-slide.jpg",
+          "/talks/indabax-2026-schedule.jpg",
+        ],
       },
+    ],
+    photos: [
+      { src: "/talks/event-session-1.jpg", alt: "Participants listening and taking notes at a Research Code Respond session" },
+      { src: "/talks/event-session-2.jpg", alt: "A participant speaking into a microphone during a Research Code Respond session" },
     ],
   },
 

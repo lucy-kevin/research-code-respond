@@ -54,14 +54,14 @@ export default function Fellows({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.9, delay: 0.15, ease: EASE }}
-          className="mt-14 overflow-x-auto pb-4"
+          className="mt-14 pb-4 md:overflow-x-auto"
         >
-          <div className="flex h-80 min-w-[880px] gap-3 sm:h-96">
+          <div className="grid grid-cols-2 gap-3 md:flex md:h-96 md:min-w-[880px]">
             {featured.map((fellow) => (
               <Link
                 key={fellow.name}
                 href="/academy#graduates"
-                className="group relative flex-1 cursor-pointer overflow-hidden rounded-2xl transition-[flex-grow] duration-500 ease-out hover:flex-[3.8] motion-reduce:transition-none"
+                className="group relative h-72 cursor-pointer overflow-hidden rounded-2xl transition-[flex-grow] duration-500 ease-out md:h-auto md:flex-1 md:hover:flex-[3.8] motion-reduce:transition-none"
               >
                 {fellow.photo && (
                   <Image
@@ -74,10 +74,10 @@ export default function Fellows({
                 )}
                 {/* Story layer — their "why I joined", revealed on hover */}
                 <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/85 via-black/35 to-transparent p-6 opacity-0 transition-opacity duration-500 group-hover:opacity-100 pointer-coarse:opacity-100 motion-reduce:transition-none">
-                  <p className="min-w-56 text-xs italic leading-relaxed text-white/90 opacity-0 transition-opacity delay-200 duration-300 line-clamp-5 group-hover:opacity-100 pointer-coarse:opacity-100 motion-reduce:transition-none">
+                  <p className="text-xs italic leading-relaxed text-white/90 opacity-0 transition-opacity delay-200 duration-300 line-clamp-5 group-hover:opacity-100 pointer-coarse:opacity-100 motion-reduce:transition-none">
                     &ldquo;{excerpt(fellow.why, 150)}&rdquo;
                   </p>
-                  <p className="mt-3 min-w-56 opacity-0 transition-opacity delay-150 duration-300 group-hover:opacity-100 pointer-coarse:opacity-100 motion-reduce:transition-none">
+                  <p className="mt-3 opacity-0 transition-opacity delay-150 duration-300 group-hover:opacity-100 pointer-coarse:opacity-100 motion-reduce:transition-none">
                     <span className="block text-sm font-semibold text-white">
                       {fellow.name}
                     </span>
