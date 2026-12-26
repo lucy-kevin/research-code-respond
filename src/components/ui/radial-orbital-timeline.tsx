@@ -134,10 +134,16 @@ export default function RadialOrbitalTimeline({
     const angle = ((index / total) * 360 + rotationAngle) % 360;
     const radius = 220;
     const radian = (angle * Math.PI) / 180;
-    const x = radius * Math.cos(radian);
-    const y = radius * Math.sin(radian);
+    // Round so the server (Node) and the browser produce identical strings:
+    // their trig functions differ in the last floating-point digits, which
+    // otherwise causes a hydration mismatch on the inline styles.
+    const round = (n: number) => Math.round(n * 100) / 100;
+    const x = round(radius * Math.cos(radian));
+    const y = round(radius * Math.sin(radian));
     const zIndex = Math.round(100 + 50 * Math.cos(radian));
-    const opacity = Math.max(0.3, Math.min(1, 0.4 + 0.6 * ((1 + Math.sin(radian)) / 2)));
+    const opacity = round(
+      Math.max(0.3, Math.min(1, 0.4 + 0.6 * ((1 + Math.sin(radian)) / 2))),
+    );
     return { x, y, zIndex, opacity };
   };
 
