@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Academy from "@/components/Academy";
 import FellowsGrid from "@/components/FellowsGrid";
-import FellowVoices from "@/components/FellowVoices";
 import Problems from "@/components/Problems";
 import BootcampInterest from "@/components/BootcampInterest";
 import BootcampMoments from "@/components/BootcampMoments";
@@ -27,16 +26,15 @@ export default async function AcademyPage() {
       <PageBanner
         eyebrow="Bootcamp 2026"
         title="Academy"
-        description={content.academy.subheading}
+        description="A fully online, twelve-week bootcamp where fellows build solutions to real community problems."
         media={{ image: "/photos/academy-session.jpg", position: "center 30%" }}
         variant="violet"
       />
       <Academy content={content.academy} />
-      <BootcampMoments content={content.moments} />
-      <BootcampInterest content={content.bootcamp} />
       <Problems content={content.problems} />
-      <FellowVoices fellows={fellows} content={content.trust} />
+      <BootcampMoments content={content.moments} pick={[0, 1, 4]} />
       <FellowsGrid fellows={fellows.filter((f) => f.graduated)} />
+      <BootcampInterest content={content.bootcamp} />
     </main>
   );
 }
