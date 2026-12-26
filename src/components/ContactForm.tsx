@@ -29,11 +29,13 @@ export default function ContactForm() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    // Honeypot: real visitors never fill this in. Bots that do get no action.
+    if (String(new FormData(e.currentTarget as HTMLFormElement).get("website") ?? "")) return;
     setError(null);
     const supabase = supabaseBrowser();
     if (!supabase) {
       setError(
-        "The form isn't connected yet — please email info@researchcoderesolve.org instead."
+        "The form isn't connected yet — please email info@researchcoderespond.org instead."
       );
       return;
     }
@@ -42,7 +44,7 @@ export default function ContactForm() {
     setBusy(false);
     if (error) {
       setError(
-        "Something went wrong — please email info@researchcoderesolve.org instead."
+        "Something went wrong — please email info@researchcoderespond.org instead."
       );
       return;
     }
@@ -65,6 +67,12 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
+<div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+  <label>
+    Leave this field empty
+    <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+  </label>
+</div>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
           <span className="mb-1.5 block text-xs font-medium uppercase tracking-wide text-[#6B7280]">

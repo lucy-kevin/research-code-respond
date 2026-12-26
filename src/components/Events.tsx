@@ -74,11 +74,13 @@ function UpcomingCard({ event }: { event: UpcomingEvent }) {
 
   async function register(e: React.FormEvent) {
     e.preventDefault();
+    // Honeypot: real visitors never fill this in. Bots that do get no action.
+    if (String(new FormData(e.currentTarget as HTMLFormElement).get("website") ?? "")) return;
     setError(null);
     const supabase = supabaseBrowser();
     if (!supabase) {
       setError(
-        "Registration isn't connected yet — email info@researchcoderesolve.org and we'll add you."
+        "Registration isn't connected yet — email info@researchcoderespond.org and we'll add you."
       );
       return;
     }
@@ -94,7 +96,7 @@ function UpcomingCard({ event }: { event: UpcomingEvent }) {
     // 23505 = already registered with this email — that's a success for the visitor.
     if (error && error.code !== "23505") {
       setError(
-        "Something went wrong — try again, or email info@researchcoderesolve.org."
+        "Something went wrong — try again, or email info@researchcoderespond.org."
       );
       return;
     }
@@ -218,6 +220,12 @@ function UpcomingCard({ event }: { event: UpcomingEvent }) {
                 onSubmit={register}
                 className="grid gap-3 p-7 sm:p-9 sm:grid-cols-[1fr_1.2fr_auto]"
               >
+<div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+  <label>
+    Leave this field empty
+    <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+  </label>
+</div>
                 <input
                   required
                   placeholder="Your name"

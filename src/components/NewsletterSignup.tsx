@@ -13,10 +13,12 @@ export default function NewsletterSignup() {
 
   async function subscribe(e: React.FormEvent) {
     e.preventDefault();
+    // Honeypot: real visitors never fill this in. Bots that do get no action.
+    if (String(new FormData(e.currentTarget as HTMLFormElement).get("website") ?? "")) return;
     setError(null);
     const supabase = supabaseBrowser();
     if (!supabase) {
-      setError("Not connected yet — email info@researchcoderesolve.org.");
+      setError("Not connected yet — email info@researchcoderespond.org.");
       return;
     }
     setBusy(true);
@@ -43,6 +45,12 @@ export default function NewsletterSignup() {
 
   return (
     <form onSubmit={subscribe} className="mt-4">
+<div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+  <label>
+    Leave this field empty
+    <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+  </label>
+</div>
       <div className="flex gap-2">
         <input
           type="email"

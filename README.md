@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Research Code Respond — website
 
-## Getting Started
+The website for Research Code Respond (RCR), a youth-led and women-led
+nonprofit research and technology studio in Kampala, Uganda.
+Live site: https://researchcoderespond.org
 
-First, run the development server:
+Built with Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4,
+framer-motion, lucide-react and Supabase.
+
+## Quick start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # then fill in the values (see README-ADMIN.md)
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The site works without Supabase: fellows, copy and posts fall back to the
+built-in data in `src/data/`. The admin portal needs Supabase.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm run build` | Production build |
+| `npm start` | Serve the production build |
+| `npm run lint` | ESLint |
+| `npx tsc --noEmit` | Type-check |
+| `npm test` | Unit tests (Node test runner via `tsx`) |
 
-## Learn More
+## Where things live
 
-To learn more about Next.js, take a look at the following resources:
+- `src/app/(site)/` — public pages (home, academy, pillars, partner, team, events, blog, contact).
+- `src/components/` — page sections.
+- `src/data/site-content.ts` — all default copy. Each section can be overridden in `/admin/content`.
+- `src/data/fellows.ts` — built-in fellow data (the fallback when Supabase is not set up).
+- `src/app/admin/` — admin portal (login, content, fellows, posts, messages, audience, audit, staff).
+- `src/app/api/` — admin newsletter and staff routes, and the unsubscribe route.
+- `src/lib/` — data access (`content.ts`), newsletter helpers, Supabase helpers.
+- `supabase/schema.sql` — full database setup for a new project.
+- `supabase/migrations/` — one-off changes for an existing project.
+- `scripts/` — one-off jobs (fellow seed, blog seed, photo optimisation).
+- `tests/` — unit tests.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Editing content
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Default copy lives in `src/data/site-content.ts`. Values saved in the admin
+portal are stored in Supabase and shallow-merged over these defaults, per
+section. An arrays field saved in the admin replaces the whole array, so
+editing a section there can hide later changes to its defaults. Use
+"Reset to defaults" in `/admin/content` to clear a saved section.
 
-## Deploy on Vercel
+## Brand
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The organisation is **Research Code Respond (RCR)**. Use that name and the
+domain `researchcoderespond.org` throughout. The GitHub organisation is
+`Research-Code-Resolve`; those repository links are kept as they are.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deployment
+
+Deploy on Vercel. Set the environment variables from `.env.example` in the
+project settings, then redeploy. See `README-ADMIN.md` for the Supabase and
+newsletter setup.

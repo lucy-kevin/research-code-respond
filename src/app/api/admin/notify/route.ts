@@ -3,7 +3,10 @@ import { cookies } from "next/headers";
 import { createServerClient } from "@supabase/ssr";
 import { normalizeSupabaseUrl } from "@/lib/supabase/url";
 import {
+  canSendNewsletter,
+  chunk,
   newsletterSecret,
+  pendingRecipients,
   postEmailHtml,
   unsubscribeToken,
 } from "@/lib/newsletter";
@@ -12,12 +15,19 @@ const BATCH_SIZE = 100; // Resend's per-call batch limit
 
 /**
  * Email every newsletter subscriber about a published post.
- * POST { post_id } — staff (admin or editor) only.
+ * POST { post_id, force? } — staff (admin or editor) only.
  *
- * Sends through Resend (https://resend.com): set RESEND_API_KEY and
- * NEWSLETTER_FROM (a verified sender like "RCR <news@researchcoderesolve.org>")
- * in the environment. Each recipient gets their own email with a signed
- * unsubscribe link — addresses are never exposed to each other.
+ * Resumable: every batch that Resend accepts is written to
+ * `newsletter_sends` before the next batch starts. If a later batch fails,
+ * the response says how many were sent, and running the same request again
+ * sends only to people who are not yet in the log.
+ *
+ * `force` lets an admin send again for a post that was already announced,
+ * but people already in the send log are still skipped. Sending a post to
+ * everyone again needs a new post.
+ *
+ * Sends through Resend (https://resend.com): set RESEND_API_KEY,
+ * NEWSLETTER_FROM and NEWSLETTER_SECRET in the environment.
  */
 export async function POST(req: NextRequest) {
   const url = normalizeSupabaseUrl(process.env.NEXT_PUBLIC_SUPABASE_URL);
@@ -42,7 +52,7 @@ export async function POST(req: NextRequest) {
     .select("role")
     .eq("user_id", user.id)
     .maybeSingle();
-  if (!me || !["admin", "editor"].includes(me.role)) {
+  if (!canSendNewsletter(me?.role)) {
     return NextResponse.json(
       { error: "Only admins and editors can email subscribers." },
       { status: 403 }
@@ -56,7 +66,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         error:
-          "Email sending isn't configured yet. Create a free resend.com account, verify the researchcoderesolve.org domain, then set RESEND_API_KEY and NEWSLETTER_FROM (e.g. \"Research Code Respond <news@researchcoderesolve.org>\") in the environment.",
+          "Email sending isn't configured yet. Create a free resend.com account, verify the researchcoderespond.org domain, then set RESEND_API_KEY, NEWSLETTER_FROM (e.g. \"Research Code Respond <news@researchcoderespond.org>\") and NEWSLETTER_SECRET in the environment.",
       },
       { status: 501 }
     );
@@ -94,20 +104,46 @@ export async function POST(req: NextRequest) {
   }
 
   const { data: subs } = await caller.from("subscribers").select("email");
-  const emails = (subs ?? []).map((s) => s.email as string);
-  if (emails.length === 0) {
+  const subscriberEmails = (subs ?? []).map((s) => s.email as string);
+  if (subscriberEmails.length === 0) {
     return NextResponse.json(
       { error: "No subscribers yet — nothing to send." },
       { status: 400 }
     );
   }
 
+  // Who has already been emailed about this post (from earlier, possibly failed, runs).
+  const { data: logged, error: logError } = await caller
+    .from("newsletter_sends")
+    .select("email")
+    .eq("post_id", post.id);
+  if (logError) {
+    return NextResponse.json(
+      { error: `Could not read the send log: ${logError.message}` },
+      { status: 500 }
+    );
+  }
+  const alreadySent = new Set((logged ?? []).map((r) => r.email as string));
+  const pending = pendingRecipients(subscriberEmails, alreadySent);
+
+  if (pending.length === 0) {
+    await caller
+      .from("posts")
+      .update({ notified_at: post.notified_at ?? new Date().toISOString() })
+      .eq("id", post.id);
+    return NextResponse.json({
+      ok: true,
+      sent: 0,
+      message: "Every subscriber was already emailed about this post.",
+    });
+  }
+
   const origin = process.env.NEXT_PUBLIC_SITE_URL ?? req.nextUrl.origin;
   const postUrl = `${origin}/blog/${post.slug}`;
 
   let sent = 0;
-  for (let i = 0; i < emails.length; i += BATCH_SIZE) {
-    const chunk = emails.slice(i, i + BATCH_SIZE).map((email) => ({
+  for (const batch of chunk(pending, BATCH_SIZE)) {
+    const payload = batch.map((email) => ({
       from,
       to: [email],
       subject: post.title,
@@ -125,18 +161,33 @@ export async function POST(req: NextRequest) {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify(chunk),
+      body: JSON.stringify(payload),
     });
     if (!res.ok) {
       const detail = await res.text().catch(() => "");
       return NextResponse.json(
         {
-          error: `Email provider rejected the send after ${sent} emails: ${detail.slice(0, 300)}`,
+          error: `Email provider rejected a batch after ${sent} emails. Run the send again to finish; people already emailed are skipped. Provider said: ${detail.slice(0, 300)}`,
+          sent,
         },
         { status: 502 }
       );
     }
-    sent += chunk.length;
+
+    // Record the batch before moving on, so a retry never re-sends it.
+    const { error: recordError } = await caller.from("newsletter_sends").insert(
+      batch.map((email) => ({ post_id: post.id, email }))
+    );
+    if (recordError) {
+      return NextResponse.json(
+        {
+          error: `Emails were sent, but recording them failed (${recordError.message}). Check the send log before running again.`,
+          sent: sent + batch.length,
+        },
+        { status: 500 }
+      );
+    }
+    sent += batch.length;
   }
 
   // Stamp the post (with the caller's session, so the audit log names them).
