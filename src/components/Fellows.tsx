@@ -60,7 +60,7 @@ export default function Fellows({
             {featured.map((fellow) => (
               <Link
                 key={fellow.name}
-                href="/academy#fellows"
+                href="/academy#graduates"
                 className="group relative flex-1 cursor-pointer overflow-hidden rounded-2xl transition-[flex-grow] duration-500 ease-out hover:flex-[3.8] motion-reduce:transition-none"
               >
                 {fellow.photo && (
@@ -122,7 +122,7 @@ export default function Fellows({
             ))}
           </div>
           <Link
-            href="/academy#fellows"
+            href="/academy#graduates"
             className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[#6B21E8] transition-colors hover:text-[#4C0F9E]"
           >
             {content.linkLabel}

@@ -3,7 +3,6 @@ import Academy from "@/components/Academy";
 import FellowsGrid from "@/components/FellowsGrid";
 import FellowVoices from "@/components/FellowVoices";
 import Problems from "@/components/Problems";
-import Graduates from "@/components/Graduates";
 import BootcampInterest from "@/components/BootcampInterest";
 import PageBanner from "@/components/PageBanner";
 import { getFellows, getSiteContent } from "@/lib/content";
@@ -35,8 +34,7 @@ export default async function AcademyPage() {
       <BootcampInterest content={content.bootcamp} />
       <Problems content={content.problems} />
       <FellowVoices fellows={fellows} content={content.trust} />
-      <FellowsGrid fellows={fellows} />
-      <Graduates fellows={fellows} content={content.graduates} />
+      <FellowsGrid fellows={fellows.filter((f) => f.graduated)} />
     </main>
   );
 }

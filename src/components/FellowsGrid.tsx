@@ -65,7 +65,7 @@ export default function FellowsGrid({
     track === "All" ? fellows : fellows.filter((f) => f.track === track);
 
   return (
-    <section id="fellows" className="bg-[#FAF9F5] px-6 pb-28 lg:px-8">
+    <section id="graduates" className="bg-[#FAF9F5] px-6 pb-28 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -75,13 +75,13 @@ export default function FellowsGrid({
           className="mb-10 max-w-2xl"
         >
           <p className="text-sm font-medium tracking-wide text-[#6B21E8]">
-            Bootcamp 2026
+            Bootcamp 2026 · Graduates
           </p>
           <h2 className="mt-4 font-display text-4xl uppercase tracking-tight text-[#1A1A1A] sm:text-5xl">
-            The full cohort
+            Our graduates
           </h2>
           <p className="mt-5 text-base leading-relaxed text-[#6B7280]">
-            {fellows.length} fellows from {countries.length} countries. Tap
+            {fellows.length} graduates from {countries.length} countries. Tap
             anyone to read their story — who they are, why they joined, and
             what they came to build.
           </p>
@@ -145,6 +145,11 @@ export default function FellowsGrid({
                 <p className="mt-0.5 text-center text-xs text-[#6B7280]">
                   {fellow.country}
                 </p>
+                {fellow.problem && (
+                  <p className="mt-2 line-clamp-2 text-center text-xs leading-relaxed text-[#6B7280]">
+                    {fellow.problem}
+                  </p>
+                )}
               </motion.button>
             ))}
           </AnimatePresence>

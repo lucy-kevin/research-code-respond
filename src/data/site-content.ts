@@ -435,16 +435,6 @@ export const SITE_CONTENT = {
         desc: "Kevin Ziyada Aseru presented “Teaching Machines to Hear African Languages” on Luganda speech recognition, online, on 26 November 2026.",
       },
     ],
-    honours: [
-      {
-        title: "Women in Focus Honoree (AORAI), 2025",
-        desc: "Kevin Ziyada Aseru.",
-      },
-      {
-        title: "First Runners Up, Africa's Talking Women in Tech Hackathon",
-        desc: "Kampala, 2026. Kevin Ziyada Aseru.",
-      },
-    ],
   },
 
   partnerHelp: {

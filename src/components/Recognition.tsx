@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Mic, Trophy } from "lucide-react";
+import { Mic } from "lucide-react";
 import { SITE_CONTENT } from "@/data/site-content";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -75,14 +75,8 @@ export default function Recognition({
           </p>
         </motion.div>
 
-        <div className="mt-14 grid gap-5 md:grid-cols-2">
+        <div className="mt-14 max-w-2xl">
           <EntryColumn label="Talks" icon={Mic} entries={content.talks} delay={0} />
-          <EntryColumn
-            label="Honours"
-            icon={Trophy}
-            entries={content.honours}
-            delay={0.1}
-          />
         </div>
       </div>
     </section>
