@@ -31,7 +31,7 @@ Never commit `.env.local`. The service_role key is server-only.
 npx tsx scripts/seed.ts
 ```
 
-This uploads every fellow in `src/data/fellows.ts` (68 entries at the time
+This uploads every fellow in `src/data/fellows.ts` (54 entries at the time
 of writing) and their photos from `public/fellows/` (50 files) into Supabase,
 including the graduate flags. It refuses to run if the table already has
 rows, so it cannot create duplicates.

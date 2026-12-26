@@ -246,7 +246,7 @@ export const SITE_CONTENT = {
       label: "Thank you to our 2026 contributors",
       names: [
         "Mercy Ogero (Education & Mentorship Lead)",
-        "Maria Gonzaga Nnabakka",
+        "Maria Gonzaga Nnabakka (Education & Mentorship Lead)",
       ],
     },
   },
@@ -403,7 +403,7 @@ export const SITE_CONTENT = {
     talks: [
       {
         title: "droidcon Uganda 2026",
-        desc: "Co-founders Kevin Ziyada Aseru and Julian Zaabu Kayikayi on open-source, local-first mobile apps.",
+        desc: "Co-founders Kevin Ziyada Aseru and Julian Zaabu Kayikayi presented on open-source, local-first mobile apps.",
       },
       {
         title: "IndabaX DRC 2026",
