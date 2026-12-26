@@ -26,8 +26,17 @@ export default async function Home() {
       <Fellows fellows={fellows} content={content.fellowsSection} />
       <Partners content={content.partners} />
       <Recognition content={content.recognition} />
-      <Graduates fellows={fellows} content={content.graduates} variant="teaser" />
-      <JoinCta content={content.joinCta} />
+      <Graduates
+        fellows={fellows}
+        content={content.graduates}
+        interestUrl={content.bootcamp.interestUrl}
+        buttonLabel={content.bootcamp.buttonLabel}
+        variant="teaser"
+      />
+      <JoinCta
+        content={content.joinCta}
+        interestUrl={content.bootcamp.interestUrl}
+      />
     </main>
   );
 }

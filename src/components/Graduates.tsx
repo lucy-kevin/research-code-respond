@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
 import type { Fellow } from "@/data/fellows";
 import { SITE_CONTENT } from "@/data/site-content";
 
@@ -29,10 +29,14 @@ export default function Graduates({
   fellows,
   content = SITE_CONTENT.graduates,
   variant = "full",
+  interestUrl,
+  buttonLabel,
 }: {
   fellows: Fellow[];
   content?: GraduatesContent;
   variant?: "full" | "teaser";
+  interestUrl?: string;
+  buttonLabel?: string;
 }) {
   if (variant === "teaser") {
     return (
@@ -55,13 +59,27 @@ export default function Graduates({
               {content.countLine}
             </p>
           </div>
-          <Link
-            href={content.teaserHref}
-            className="group inline-flex w-fit shrink-0 items-center gap-1.5 rounded-full bg-[#1A1A1A] px-6 py-3 text-sm font-medium text-white transition-colors duration-300 hover:bg-[#6B21E8]"
-          >
-            {content.teaserLinkLabel}
-            <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Link>
+          <div className="flex w-fit shrink-0 flex-wrap gap-3">
+            <Link
+              href={content.teaserHref}
+              className="group inline-flex items-center gap-1.5 rounded-full bg-[#1A1A1A] px-6 py-3 text-sm font-medium text-white transition-colors duration-300 hover:bg-[#6B21E8]"
+            >
+              {content.teaserLinkLabel}
+              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+            {interestUrl && buttonLabel && (
+              <a
+                href={interestUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#6B21E8] px-6 py-3 text-sm font-medium text-[#6B21E8] transition-colors duration-300 hover:bg-[#6B21E8] hover:text-white"
+              >
+                {buttonLabel}
+                <ExternalLink className="h-4 w-4" aria-hidden />
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            )}
+          </div>
         </motion.div>
       </section>
     );

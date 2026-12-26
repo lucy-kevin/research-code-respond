@@ -27,6 +27,7 @@ const SECTION_LABELS: Record<SectionKey, string> = {
   recognition: "Homepage — Talks & recognition",
   partnerHelp: "Partner page — How you can help",
   graduates: "Academy & homepage — Graduates",
+  bootcamp: "Academy & partner — 2027 bootcamp & form link",
 };
 
 type Json = string | number | boolean | Json[] | { [k: string]: Json };

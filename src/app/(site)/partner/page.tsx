@@ -26,7 +26,11 @@ export default async function PartnerPage() {
         variant="grape"
       />
       <Partnership content={content.partnership} />
-      <PartnerHelp content={content.partnerHelp} />
+      <PartnerHelp
+        content={content.partnerHelp}
+        interestUrl={content.bootcamp.interestUrl}
+        buttonLabel={content.bootcamp.partnerButtonLabel}
+      />
       <Partners content={content.partners} />
     </main>
   );

@@ -27,7 +27,10 @@ export default async function PillarsPage() {
       />
       <PillarOrbits content={content.pillars} />
       <Programmes content={content.programmes} />
-      <JoinCta content={content.joinCta} />
+      <JoinCta
+        content={content.joinCta}
+        interestUrl={content.bootcamp.interestUrl}
+      />
     </main>
   );
 }

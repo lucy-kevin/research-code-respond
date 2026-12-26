@@ -135,7 +135,6 @@ export const SITE_CONTENT = {
     heading: "The 2026 cohort is complete",
     body: "53 fellows from 14 countries completed twelve weeks of research, design, and code, building solutions to six real community problems. The 2027 cohort adds a Mobile Development (Flutter) track. Register your interest to be first in line.",
     primaryLabel: "Register your interest",
-    primaryHref: "/contact",
     secondaryLabel: "Meet the graduates",
     secondaryHref: "/academy#graduates",
   },
@@ -367,6 +366,32 @@ export const SITE_CONTENT = {
       },
     ],
   },
+  bootcamp: {
+    // One shared link for every "Register your interest" button on the site.
+    interestUrl: "https://forms.gle/fY1WayMA9Gu1B4Pc9",
+    eyebrow: "2027 bootcamp",
+    heading: "Join the 2027 bootcamp",
+    subheading:
+      "The Research Code Academy Bootcamp runs online in 2027. Tell us how you want to take part.",
+    waysLabel: "Five ways to get involved",
+    ways: [
+      { title: "Participant", desc: "Join as a fellow and build a solution to a real community problem." },
+      { title: "Mentor", desc: "Guide fellows through research, design and code, including remotely." },
+      { title: "Facilitator", desc: "Lead sessions and support fellows through the bootcamp." },
+      { title: "Volunteer", desc: "Help run the bootcamp, from logistics to community outreach." },
+      { title: "Partner", desc: "Support the bootcamp as an organisation, through funding, tools or placements." },
+    ],
+    tracksLabel: "2027 tracks",
+    tracks: [
+      "Frontend (React)",
+      "Backend (Django)",
+      "Mobile Development (Flutter)",
+      "Data for Social Good",
+    ],
+    buttonLabel: "Register your interest",
+    partnerButtonLabel: "Register as a mentor, facilitator or partner",
+  },
+
   programmes: {
     eyebrow: "Programmes",
     heading: "What we're building",

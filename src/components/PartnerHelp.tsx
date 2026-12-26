@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { SITE_CONTENT } from "@/data/site-content";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -11,8 +11,12 @@ type PartnerHelpContent = typeof SITE_CONTENT.partnerHelp;
 
 export default function PartnerHelp({
   content = SITE_CONTENT.partnerHelp,
+  interestUrl,
+  buttonLabel,
 }: {
   content?: PartnerHelpContent;
+  interestUrl: string;
+  buttonLabel: string;
 }) {
   return (
     <section id="how-to-help" className="bg-[#FAF9F5] px-6 py-24 lg:px-8">
@@ -63,7 +67,7 @@ export default function PartnerHelp({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.7, ease: EASE }}
-          className="mt-12"
+          className="mt-12 flex flex-wrap gap-3"
         >
           <Link
             href={content.ctaHref}
@@ -72,6 +76,16 @@ export default function PartnerHelp({
             {content.ctaLabel}
             <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
+          <a
+            href={interestUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full border border-[#6B21E8] px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-[#6B21E8] transition-colors duration-300 hover:bg-[#6B21E8] hover:text-white"
+          >
+            {buttonLabel}
+            <ExternalLink className="h-4 w-4" aria-hidden />
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
         </motion.div>
       </div>
     </section>

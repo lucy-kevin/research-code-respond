@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { ExternalLink } from "lucide-react";
 import { SITE_CONTENT } from "@/data/site-content";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -9,8 +10,10 @@ type JoinCtaContent = typeof SITE_CONTENT.joinCta;
 
 export default function JoinCta({
   content = SITE_CONTENT.joinCta,
+  interestUrl = SITE_CONTENT.bootcamp.interestUrl,
 }: {
   content?: JoinCtaContent;
+  interestUrl?: string;
 }) {
   return (
     <section className="bg-[#FAF9F5] px-6 py-24 lg:px-8">
@@ -31,10 +34,14 @@ export default function JoinCta({
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <a
-              href={content.primaryHref}
-              className="inline-flex items-center justify-center rounded-full bg-white px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-[#6B21E8] transition-colors duration-300 hover:bg-[#E9D5FF]"
+              href={interestUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold uppercase tracking-wide text-[#6B21E8] transition-colors duration-300 hover:bg-[#E9D5FF]"
             >
               {content.primaryLabel}
+              <ExternalLink className="h-4 w-4" aria-hidden />
+              <span className="sr-only">(opens in a new tab)</span>
             </a>
             <a
               href={content.secondaryHref}
