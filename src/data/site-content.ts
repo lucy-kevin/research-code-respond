@@ -447,6 +447,45 @@ export const SITE_CONTENT = {
     ],
   },
 
+  moments: {
+    eyebrow: "Bootcamp 2026 · In pictures",
+    heading: "Moments from the bootcamp",
+    subheading:
+      "Live check-ins, Demo Day and the results session. Twelve weeks, fully online, with fellows from 14 countries.",
+    items: [
+      {
+        src: "/moments/demo-day-valecare.jpg",
+        alt: "The ValeCare home screen, an app giving access to sexual and reproductive health information and services.",
+        tag: "Demo Day · August 2026",
+        caption: "A prototype shown on Demo Day: ValeCare, an app for sexual and reproductive health information and services.",
+      },
+      {
+        src: "/moments/check-in-word-cloud.jpg",
+        alt: "A live word cloud answering: In one word, what should every community-first innovation have? Answers include community base, usability, data, research and reliability.",
+        tag: "Mid-month check-in · 11 July 2026",
+        caption: "In one word, what should every community-first innovation have? Fellows answered live.",
+      },
+      {
+        src: "/moments/check-in-case-study.jpg",
+        alt: "Slide: Responsible research and community-centred technology design. Case study: Intimate Partner Violence during COVID-19 in Uganda, presented to the Research Code Academy Bootcamp 2026.",
+        tag: "Mid-month check-in · 11 July 2026",
+        caption: "A case study on intimate partner violence during COVID-19 in Uganda, on responsible, community-centred technology design.",
+      },
+      {
+        src: "/moments/check-in-title.jpg",
+        alt: "Title slide: Listening and Building for Our Communities, a mid-month check-in session of the Research Code Academy Bootcamp 2026.",
+        tag: "Mid-month check-in · 11 July 2026",
+        caption: "Listening and Building for Our Communities: what did the community actually tell us?",
+      },
+      {
+        src: "/moments/results-feedback.jpg",
+        alt: "Research Code Academy Results and Feedback slide, with the logos of Vital Minds Initiative UG, The Amazon Leadership Initiative and SDC Startup School.",
+        tag: "Results & feedback",
+        caption: "Closing the cohort, with thanks to Vital Minds Initiative UG, The Amazon Leadership Initiative and SDC Startup School.",
+      },
+    ],
+  },
+
   partnerHelp: {
     eyebrow: "Get involved",
     heading: "How you can help",

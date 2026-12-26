@@ -4,6 +4,7 @@ import FellowsGrid from "@/components/FellowsGrid";
 import FellowVoices from "@/components/FellowVoices";
 import Problems from "@/components/Problems";
 import BootcampInterest from "@/components/BootcampInterest";
+import BootcampMoments from "@/components/BootcampMoments";
 import PageBanner from "@/components/PageBanner";
 import { getFellows, getSiteContent } from "@/lib/content";
 
@@ -31,6 +32,7 @@ export default async function AcademyPage() {
         variant="violet"
       />
       <Academy content={content.academy} />
+      <BootcampMoments content={content.moments} />
       <BootcampInterest content={content.bootcamp} />
       <Problems content={content.problems} />
       <FellowVoices fellows={fellows} content={content.trust} />

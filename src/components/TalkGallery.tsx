@@ -1,9 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Maximize2, X } from "lucide-react";
+import { motion } from "framer-motion";
+import { Maximize2 } from "lucide-react";
+import ImageLightbox from "@/components/ImageLightbox";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -71,31 +72,7 @@ export default function TalkGallery({
   images: string[];
 }) {
   const [open, setOpen] = useState<number | null>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
   const count = images.length;
-
-  const go = useCallback(
-    (step: number) =>
-      setOpen((i) => (i === null ? i : (i + step + count) % count)),
-    [count],
-  );
-
-  useEffect(() => {
-    if (open === null) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(null);
-      if (e.key === "ArrowRight") go(1);
-      if (e.key === "ArrowLeft") go(-1);
-    };
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    window.addEventListener("keydown", onKey);
-    closeRef.current?.focus();
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [open, go]);
 
   if (count === 0) return null;
 
@@ -130,80 +107,12 @@ export default function TalkGallery({
         )}
       </div>
 
-      <AnimatePresence>
-        {open !== null && (
-          <motion.div
-            key="lightbox"
-            role="dialog"
-            aria-modal="true"
-            aria-label={`${title} gallery`}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-[#12062C]/90 p-4 backdrop-blur-md"
-            onClick={() => setOpen(null)}
-          >
-            <button
-              ref={closeRef}
-              type="button"
-              aria-label="Close gallery"
-              onClick={() => setOpen(null)}
-              className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-[#C084FC]"
-            >
-              <X className="h-5 w-5" />
-            </button>
-
-            {count > 1 && (
-              <>
-                <button
-                  type="button"
-                  aria-label="Previous image"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    go(-1);
-                  }}
-                  className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 sm:left-6"
-                >
-                  <ChevronLeft className="h-5 w-5" />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Next image"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    go(1);
-                  }}
-                  className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 sm:right-6"
-                >
-                  <ChevronRight className="h-5 w-5" />
-                </button>
-              </>
-            )}
-
-            <motion.div
-              key={open}
-              initial={{ opacity: 0, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.45, ease: EASE }}
-              className="relative h-[78vh] w-full max-w-5xl"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <Image
-                src={images[open]}
-                alt={altFor(open)}
-                fill
-                sizes="100vw"
-                className="rounded-xl object-contain"
-              />
-            </motion.div>
-
-            <p className="absolute bottom-5 left-1/2 -translate-x-1/2 font-mono text-xs uppercase tracking-[0.2em] text-white/70">
-              {title} · {open + 1} / {count}
-            </p>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <ImageLightbox
+        label={`${title} gallery`}
+        images={images.map((src, i) => ({ src, alt: altFor(i) }))}
+        index={open}
+        onIndex={setOpen}
+      />
     </>
   );
 }

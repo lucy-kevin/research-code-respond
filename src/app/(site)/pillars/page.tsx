@@ -21,7 +21,7 @@ export default async function PillarsPage() {
       <PageBanner
         eyebrow="How we work"
         title="The Pillars"
-        description={content.pillars.subheading}
+        description="Research, education and outreach: how a community problem becomes an open, local solution."
         media={{ image: "/photos/card3.jpg" }}
         variant="grape"
       />

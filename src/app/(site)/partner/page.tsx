@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Partnership from "@/components/Partnership";
 import Partners from "@/components/Partners";
 import PartnerHelp from "@/components/PartnerHelp";
+import BootcampMoments from "@/components/BootcampMoments";
 import PageBanner from "@/components/PageBanner";
 import { getSiteContent } from "@/lib/content";
 
@@ -30,6 +31,12 @@ export default async function PartnerPage() {
         content={content.partnerHelp}
         interestUrl={content.bootcamp.interestUrl}
         buttonLabel={content.bootcamp.partnerButtonLabel}
+      />
+      <BootcampMoments
+        content={content.moments}
+        pick={[0, 1, 4]}
+        heading="The bootcamp in action"
+        subheading="Demo Day, live check-ins and the results session from the 2026 bootcamp."
       />
       <Partners content={content.partners} />
     </main>
