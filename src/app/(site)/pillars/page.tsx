@@ -22,7 +22,7 @@ export default async function PillarsPage() {
         eyebrow="How we work"
         title="The Pillars"
         description="Research, education and outreach: how a community problem becomes an open, local solution."
-        media={{ image: "/photos/card3.jpg" }}
+        media={{ image: "/photos/rcr-outreach.jpg" }}
         variant="grape"
       />
       <PillarOrbits content={content.pillars} />

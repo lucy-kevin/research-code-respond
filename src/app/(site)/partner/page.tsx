@@ -23,7 +23,7 @@ export default async function PartnerPage() {
         eyebrow="Support the work"
         title="Partner with us"
         description={content.partnership.subheading}
-        media={{ image: "/photos/card2.jpg" }}
+        media={{ image: "/photos/rcr-education.jpg" }}
         variant="grape"
       />
       <Partnership content={content.partnership} />

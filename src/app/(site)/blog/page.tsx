@@ -29,7 +29,7 @@ export default async function BlogPage() {
         eyebrow="From the studio"
         title="Field notes"
         description="Research updates, bootcamp stories, and what we're learning on the ground."
-        media={{ image: "/photos/card2.jpg" }}
+        media={{ image: "/photos/rcr-education.jpg" }}
         variant="plum"
       />
       <div className="mx-auto max-w-7xl px-6 pb-28 pt-16 lg:px-8">

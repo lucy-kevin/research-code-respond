@@ -23,7 +23,7 @@ export const SITE_CONTENT = {
   },
 
   banner: {
-    imageUrl: "/photos/hero.jpg",
+    imageUrl: "/photos/rcr-hero.jpg",
     line1: "Community research.",
     line2: "Open technology.",
     line3: "Local impact.",
@@ -51,12 +51,12 @@ export const SITE_CONTENT = {
       {
         title: "Education & Mentorship",
         desc: "We empower the next generation through hands-on training, bootcamps, and mentorship.",
-        photoUrl: "/photos/card2.jpg",
+        photoUrl: "/photos/rcr-education.jpg",
       },
       {
         title: "Dissemination & Outreach",
         desc: "We share knowledge through publications, open-source contributions, and partnerships.",
-        photoUrl: "/photos/card3.jpg",
+        photoUrl: "/photos/rcr-outreach.jpg",
       },
     ],
   },
@@ -149,7 +149,7 @@ export const SITE_CONTENT = {
   },
 
   academy: {
-    headerImageUrl: "/photos/hero.jpg",
+    headerImageUrl: "/photos/rcr-hero.jpg",
     eyebrow: "Academy",
     heading: "Research Code Academy — Bootcamp 2026.",
     subheading:
@@ -174,7 +174,7 @@ export const SITE_CONTENT = {
   },
 
   pillars: {
-    headerImageUrl: "/photos/card3.jpg",
+    headerImageUrl: "/photos/rcr-outreach.jpg",
     eyebrow: "The Three Pillars",
     heading: "One studio. Three load-bearing structures.",
     subheading:
@@ -251,7 +251,7 @@ export const SITE_CONTENT = {
   },
 
   partnership: {
-    headerImageUrl: "/photos/card2.jpg",
+    headerImageUrl: "/photos/rcr-education.jpg",
     eyebrow: "Partner with us",
     heading: "Fund work that stays in the region.",
     subheading:
@@ -317,7 +317,7 @@ export const SITE_CONTENT = {
         location: "Online",
         blurb:
           "The 2026 cohort closed twelve weeks of research, design, and code by presenting their solutions to six real community problems.",
-        photoUrl: "/photos/hero.jpg",
+        photoUrl: "/photos/rcr-hero.jpg",
         href: "",
       },
       {
@@ -339,7 +339,7 @@ export const SITE_CONTENT = {
         location: "Kampala, Uganda",
         blurb:
           "A working session with community partners to surface real, lived constraints — the field immersion that every RCR project starts from.",
-        photoUrl: "/photos/card2.jpg",
+        photoUrl: "/photos/rcr-education.jpg",
         href: "",
       },
       {
@@ -350,7 +350,7 @@ export const SITE_CONTENT = {
         location: "Kampala, Uganda",
         blurb:
           "Two days of building in the open — contributors shipped to studio repositories and datasets, with onboarding for first-time open-source developers.",
-        photoUrl: "/photos/card3.jpg",
+        photoUrl: "/photos/rcr-outreach.jpg",
         href: "",
       },
       {
@@ -361,7 +361,7 @@ export const SITE_CONTENT = {
         location: "Kampala, Uganda",
         blurb:
           "Fellows, alumni, and mentors gathered for technical reviews and career pathing — the structured mentorship that anchors the Academy.",
-        photoUrl: "/photos/hero.jpg",
+        photoUrl: "/photos/rcr-hero.jpg",
         href: "",
       },
     ],
