@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
+import { SITE_CONTENT } from "@/data/site-content";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -17,13 +18,18 @@ const NAV_LINKS = [
   { label: "Ecosystem", href: "#", hasFlyout: true },
 ];
 
-const ECOSYSTEM_LINKS = [
-  { label: "The Three Pillars", meta: "Research, education, outreach", href: "/pillars" },
-  { label: "Academy — 2026 Bootcamp", meta: "12-week engineering intensive", href: "/academy" },
-  { label: "Team & Values", meta: "Who we are and how we work", href: "/team" },
-  { label: "Events", meta: "Hackathons, demo days, and workshops", href: "/events" },
+// Only things the top bar does not already link to.
+const ECOSYSTEM_LINKS: {
+  label: string;
+  meta: string;
+  href: string;
+  external?: boolean;
+}[] = [
   { label: "Partner with us", meta: "Four ways to support the work", href: "/partner" },
-  { label: "Contact us", meta: "Project ideas, partnerships, programs", href: "/contact" },
+  { label: "Programmes", meta: "Products and research, in the open", href: "/pillars#programmes" },
+  { label: "2026 graduates", meta: "Meet the cohort and what they built", href: "/academy#graduates" },
+  { label: "Open source", meta: "Our code and datasets on GitHub", href: "https://github.com/Research-Code-Resolve", external: true },
+  { label: "Join the 2027 bootcamp", meta: "Register your interest", href: SITE_CONTENT.bootcamp.interestUrl, external: true },
 ];
 
 export default function Navbar() {
@@ -156,6 +162,9 @@ export default function Navbar() {
                       <Link
                         href={item.href}
                         onClick={() => setFlyoutOpen(false)}
+                        {...(item.external
+                          ? { target: "_blank", rel: "noopener noreferrer" }
+                          : {})}
                         className="group flex items-center justify-between border-b border-[#1A1A1A]/8 py-4"
                       >
                         <div>
