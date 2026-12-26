@@ -16,7 +16,7 @@ export default function ContactPage() {
         eyebrow="Say hello"
         title="Talk to us"
         description="Have a project idea, want to partner, or interested in our training programs? We read everything."
-        media={{ image: "/photos/card1.jpg" }}
+        media={{ image: "/photos/contact-session.jpg", position: "center 40%" }}
         variant="violet"
       />
       <div className="mx-auto max-w-7xl px-6 pb-28 pt-16 lg:px-8">

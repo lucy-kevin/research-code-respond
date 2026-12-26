@@ -12,8 +12,8 @@ import {
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 type Media =
-  | { video: string; poster?: string; image?: never }
-  | { image: string; video?: never; poster?: never };
+  | { video: string; poster?: string; image?: never; position?: never }
+  | { image: string; position?: string; video?: never; poster?: never };
 
 /**
  * Per-page tonal variants, cohere.com-style: every page gets its own shade
@@ -212,6 +212,7 @@ export default function PageBanner({
                   fill
                   sizes="(max-width: 1024px) 100vw, 1152px"
                   className="object-cover"
+                  style={media.position ? { objectPosition: media.position } : undefined}
                   priority
                 />
               )}

@@ -445,10 +445,6 @@ export const SITE_CONTENT = {
         ],
       },
     ],
-    photos: [
-      { src: "/talks/event-session-1.jpg", alt: "Participants listening and taking notes at a Research Code Respond session" },
-      { src: "/talks/event-session-2.jpg", alt: "A participant speaking into a microphone during a Research Code Respond session" },
-    ],
   },
 
   partnerHelp: {

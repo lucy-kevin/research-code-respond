@@ -27,7 +27,7 @@ export default async function AcademyPage() {
         eyebrow="Bootcamp 2026"
         title="Academy"
         description={content.academy.subheading}
-        media={{ image: "/photos/hero.jpg" }}
+        media={{ image: "/photos/academy-session.jpg", position: "center 30%" }}
         variant="violet"
       />
       <Academy content={content.academy} />

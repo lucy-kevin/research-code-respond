@@ -1,72 +1,13 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { Mic } from "lucide-react";
 import { SITE_CONTENT } from "@/data/site-content";
+import TalkGallery from "@/components/TalkGallery";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 type RecognitionContent = typeof SITE_CONTENT.recognition;
-
-type Entry = { title: string; desc: string; images?: string[] };
-
-function EntryColumn({
-  label,
-  icon: Icon,
-  entries,
-  delay,
-}: {
-  label: string;
-  icon: typeof Mic;
-  entries: Entry[];
-  delay: number;
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.7, delay, ease: EASE }}
-      className="rounded-2xl border border-[#1A1A1A]/10 bg-white p-7"
-    >
-      <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#6B21E8]">
-        <Icon className="h-3.5 w-3.5" strokeWidth={1.75} />
-        {label}
-      </p>
-      <ul className="mt-6 divide-y divide-[#1A1A1A]/8">
-        {entries.map((entry, i) => (
-          <li key={`${entry.title}-${i}`} className="py-5 first:pt-0 last:pb-0">
-            <h3 className="text-base font-semibold leading-snug text-[#1A1A1A]">
-              {entry.title}
-            </h3>
-            <p className="mt-1.5 text-sm leading-relaxed text-[#6B7280]">
-              {entry.desc}
-            </p>
-            {entry.images && entry.images.length > 0 && (
-              <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                {entry.images.map((src) => (
-                  <div
-                    key={src}
-                    className="relative aspect-[4/3] overflow-hidden rounded-xl border border-[#1A1A1A]/10 bg-[#FAF9F5] p-1.5 transition-transform duration-500 ease-out hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-                  >
-                    <Image
-                      src={src}
-                      alt={`${entry.title}, photo from the event`}
-                      fill
-                      sizes="(max-width: 640px) 50vw, 200px"
-                      className="object-contain"
-                    />
-                  </div>
-                ))}
-              </div>
-            )}
-          </li>
-        ))}
-      </ul>
-    </motion.div>
-  );
-}
 
 export default function Recognition({
   content = SITE_CONTENT.recognition,
@@ -94,28 +35,38 @@ export default function Recognition({
           </p>
         </motion.div>
 
-        <div className="mt-14 max-w-2xl">
-          <EntryColumn label="Talks" icon={Mic} entries={content.talks} delay={0} />
-        </div>
-
-        {content.photos && content.photos.length > 0 && (
-          <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {content.photos.map((photo) => (
+        <div className="mt-14 grid gap-6 lg:grid-cols-2">
+          {content.talks.map((talk, i) => (
+            <motion.article
+              key={`${talk.title}-${i}`}
+              initial={{ opacity: 0, y: 32 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.8, delay: i * 0.12, ease: EASE }}
+              className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#2E1065] via-[#3B0764] to-[#4C0F9E] p-6 text-white shadow-xl ring-1 ring-white/10 sm:p-8"
+            >
               <div
-                key={photo.src}
-                className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[#1A1A1A]/10 bg-white shadow-sm transition-transform duration-500 ease-out hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-              >
-                <Image
-                  src={photo.src}
-                  alt={photo.alt}
-                  fill
-                  sizes="(max-width: 640px) 100vw, 50vw"
-                  className="object-cover"
-                />
+                aria-hidden
+                className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#C084FC]/25 blur-3xl"
+              />
+              <div className="relative">
+                <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[#C084FC]">
+                  <Mic className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  Talk
+                </p>
+                <h3 className="mt-4 font-display text-2xl uppercase leading-tight tracking-tight sm:text-3xl">
+                  {talk.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-[#E9D5FF]/85">
+                  {talk.desc}
+                </p>
+                {"images" in talk && talk.images && talk.images.length > 0 && (
+                  <TalkGallery title={talk.title} images={talk.images} />
+                )}
               </div>
-            ))}
-          </div>
-        )}
+            </motion.article>
+          ))}
+        </div>
       </div>
     </section>
   );
